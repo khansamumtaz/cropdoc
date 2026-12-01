@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests on core or treatments save",
+      "trigger": "PostFileSave",
+      "description": "Runs npm test (vitest run) when a file in src/core/ or src/data/treatments.json is saved.",
+      "matcher": "(src[\\\\/]core[\\\\/]|src[\\\\/]data[\\\\/]treatments\\.json$)",
+      "action": {
+        "type": "command",
+        "command": "npm test",
+        "timeout": 120
+      }
+    }
+  ]
+}
