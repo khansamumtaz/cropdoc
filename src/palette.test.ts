@@ -51,7 +51,7 @@ describe('design tokens', () => {
   })
 
   it('gives body text a contrast of at least 4.5:1 on every background it sits on', () => {
-    for (const background of ['bg', 'card', 'sage', 'amber', 'amber-soft']) {
+    for (const background of ['bg', 'card', 'sage', 'amber', 'amber-soft', 'lavender']) {
       expect(contrast(t.text, t[background]), background).toBeGreaterThanOrEqual(4.5)
     }
   })

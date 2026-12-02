@@ -209,7 +209,7 @@ stateDiagram-v2
 - **Diagnosis:** crop, disease, confidence %, severity badge (green or amber, with text and icon), numbered treatment steps, officer line last, "Scan another leaf" button. A small Leafy line under the clear labels.
 - **Retake:** Leafy oops, "Retake Photo" button, three tips. No crop, disease, or treatment appears.
 - **History:** list of up to 20 entries, thumbnail, crop and result, date, "Clear history" with confirmation.
-- **Error:** model load failed, label count mismatch, or camera denied. Clear text and a way back.
+- **Error:** model load failed, label count mismatch, or an unreadable image. Clear text and a way back.
 
 ### Styling
 
@@ -235,7 +235,7 @@ Plain CSS with variables from the steering palette (`--bg #F4F7F5`, `--card #FFF
 
 | Case | Behaviour |
 | --- | --- |
-| Camera denied or no camera | Message, gallery button still works |
+| Camera denied or no camera | Handled by the browser or phone (the camera button is a `capture` file input, no custom camera view). Gallery button always works |
 | Model or labels fail to load | Error screen, no diagnosis |
 | Label count differs from model output size | Error screen, no diagnosis (Requirement 2.7) |
 | Unreadable or non-image file | Error message, return to Home |

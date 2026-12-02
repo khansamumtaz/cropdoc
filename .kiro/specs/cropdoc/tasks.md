@@ -104,22 +104,23 @@ Tier 3 (tasks 25 to 29) is cuttable. Tiers 1 and 2 must work without it.
   - [x] 15.3 Remove the Vite template content from `App.tsx` and `App.css`.
   - _Requirements: 1.7, 1.8, 5.2, 5.3_
 
-- [ ] 16. Home, Loading, Retake and Diagnosis screens (English only for now)
-  - [ ] 16.1 Home: title "Scan a Leaf", camera button (`<input type="file" accept="image/*" capture="environment">`), gallery button, "Demo mode" note when `kind === 'mock'`, camera-denied message with the gallery still working.
-  - [ ] 16.2 Loading: text status, yields a frame before heavy work so it paints.
-  - [ ] 16.3 Retake: three tips (good light, one leaf, fill the frame), large "Retake Photo" button. Shows no crop, disease or treatment.
-  - [ ] 16.4 Diagnosis: crop, disease or "Healthy", confidence %, severity badge, treatment plan, "Scan another leaf" button, fallback message when there is no treatment entry.
-  - [ ] 16.5 Error screen: model load failed, label count mismatch, unreadable image, with a way back to Home.
+- [x] 16. Home, Loading, Retake and Diagnosis screens (English only for now)
+  - [x] 16.1 Home: title "Scan a Leaf", camera button (`<input type="file" accept="image/*" capture="environment">`), gallery button, "Demo mode" note when `kind === 'mock'`, the gallery button always works. (A `capture` file input hands camera permission to the browser or phone, which falls back to the file picker, so the app cannot show its own camera-denied message.)
+  - [x] 16.2 Loading: text status, yields a frame before heavy work so it paints.
+  - [x] 16.3 Retake: three tips (good light, one leaf, fill the frame), large "Retake Photo" button. Shows no crop, disease or treatment.
+  - [x] 16.4 Diagnosis: crop, disease or "Healthy", confidence %, severity badge, treatment plan, "Scan another leaf" button, fallback message when there is no treatment entry.
+  - [x] 16.5 Error screen: model load failed, label count mismatch, unreadable image, with a way back to Home.
   - _Requirements: 1.1 to 1.5, 4.1 to 4.4, 5.1 to 5.9_
 
 - [ ] 17. Wire the scan flow
-  - [ ] 17.1 Write the `useScan` hook and the screen state machine in `App.tsx` (Home, Loading, Diagnosis, Retake, Error). Flow: file, image loader, normalise, predictor, `decide`, screen.
-  - [ ] 17.2 Only a `diagnosis` decision reaches the Diagnosis screen. A `retake` decision goes to Retake and nothing is saved.
+  - [x] 17.1 Write the `useScan` hook and the screen state machine in `App.tsx` (Home, Loading, Diagnosis, Retake, Error). Flow: file, image loader, normalise, predictor, `decide`, screen.
+  - [x] 17.2 Only a `diagnosis` decision reaches the Diagnosis screen. A `retake` decision goes to Retake and nothing is saved.
   - [ ] 17.3 Manual check with the mock in all three scenarios.
   - _Requirements: 1.5, 2.8, 4.1, 4.2, 4.6_
 
 - [ ] 18. Checkpoint: Tier 1 done
   - Run `npm test`, `npm run lint` and `npm run build`. Fix any failure. Ask the user if questions come up.
+  - Status: tests, `tsc -b`, lint and build pass. Still open: the manual browser check in 17.3 (and 14.4 on a real phone).
 
 ## Tier 2: Language and history (Requirements 6 and 7)
 

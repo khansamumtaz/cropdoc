@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { decide } from '../core/confidence'
 import { parseLabel } from '../core/labels'
 import { CLASS_LABELS } from '../data/classes'
-import { MockPredictor, type MockScenario } from './mockPredictor'
+import { MockPredictor, parseMockScenario, type MockScenario } from './mockPredictor'
 
 const pixels = fc
   .array(fc.double({ min: 0, max: 1, noNaN: true }), { minLength: 0, maxLength: 300 })
@@ -58,6 +58,20 @@ describe('MockPredictor', () => {
 
         p.setScenario('low')
         expect(decide(await p.predict(px)).kind).toBe('retake')
+      }),
+    )
+  })
+
+  it('reads a forced scenario from the "mock" query parameter', () => {
+    expect(parseMockScenario('?mock=low')).toBe('low')
+    expect(parseMockScenario('?a=1&mock=healthy')).toBe('healthy')
+    expect(parseMockScenario('?mock=disease')).toBe('disease')
+    expect(parseMockScenario('')).toBeNull()
+    expect(parseMockScenario('?mock=other')).toBeNull()
+    fc.assert(
+      fc.property(fc.string(), (search) => {
+        const result = parseMockScenario(search)
+        expect(result === null || ['disease', 'healthy', 'low'].includes(result)).toBe(true)
       }),
     )
   })

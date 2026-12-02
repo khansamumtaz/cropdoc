@@ -28,6 +28,15 @@ export function hashPixels(pixels: ArrayLike<number>): number {
 }
 
 /**
+ * Read `?mock=disease|healthy|low` from a URL query string, to force one scenario while testing
+ * demo mode by hand. Returns null for anything else. Never throws.
+ */
+export function parseMockScenario(search: string): MockScenario | null {
+  const value = new URLSearchParams(search).get('mock')
+  return value !== null && (SCENARIOS as string[]).includes(value) ? (value as MockScenario) : null
+}
+
+/**
  * Stand-in for the real model. Same interface, deterministic for a given input.
  * Without a forced scenario, the pixels pick one of three canned results:
  * high-confidence disease, high-confidence healthy, or low confidence.

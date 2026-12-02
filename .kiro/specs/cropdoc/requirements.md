@@ -41,7 +41,7 @@ This spec follows `.kiro/steering/product.md`. The hard rules there (browser-onl
 1. WHEN the app opens THEN the system SHALL show a Home screen titled "Scan a Leaf" with a large button to take a photo with the camera and a large button to upload a photo from the gallery.
 2. WHEN the user taps the camera button on a device with a camera THEN the system SHALL open the device camera to capture one photo.
 3. WHEN the user taps the gallery button THEN the system SHALL open the file picker limited to image files.
-4. IF camera access is denied or unavailable THEN the system SHALL show a clear message and keep the gallery button usable.
+4. The camera button SHALL be a file input with `capture="environment"`, and camera permission and camera errors SHALL be handled by the browser or phone, with no custom camera view in the app. IF the camera is denied or unavailable THEN the browser or phone falls back to its own file picker or shows its own message, and the gallery button SHALL always stay usable. The app SHALL NOT show its own camera-denied message.
 5. WHEN a photo is chosen THEN the system SHALL show the Loading screen and start the scan.
 6. The Home screen SHALL show access to Scan History and the language switch.
 7. Buttons SHALL be at least 56 px tall, use text contrast of at least 4.5:1, and be usable with one thumb.

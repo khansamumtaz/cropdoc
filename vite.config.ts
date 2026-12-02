@@ -11,7 +11,7 @@ export default defineConfig({
   test: {
     // Pure logic only: no DOM, so tests run fast in Node.
     environment: 'node',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
     passWithNoTests: true,
   },
 })
