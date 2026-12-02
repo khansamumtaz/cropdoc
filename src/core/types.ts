@@ -25,6 +25,17 @@ export interface ParsedLabel {
   isHealthy: boolean
 }
 
+/** Treatment text in one language. `officer` is the final line, present on disease entries only. */
+export interface TreatmentText {
+  steps: string[]
+  officer?: string
+}
+
+export interface TreatmentEntry {
+  en: TreatmentText
+  ur: TreatmentText
+}
+
 export interface HistoryEntry {
   id: string
   label: string

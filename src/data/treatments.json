@@ -1,0 +1,326 @@
+{
+  "Pepper,_bell___Bacterial_spot": {
+    "en": {
+      "steps": [
+        "Remove spotted leaves and throw them away, far from the field.",
+        "Do not work among the plants when the leaves are wet.",
+        "Water the soil near the roots, not the leaves.",
+        "Leave enough space between plants so air can move.",
+        "Next season, do not plant peppers, tomatoes or potatoes in the same place."
+      ],
+      "officer": "Ask a local agriculture officer before using any spray."
+    },
+    "ur": {
+      "steps": [
+        "دھبوں والے پتے توڑ کر کھیت سے دور پھینک دیں۔",
+        "جب پتے گیلے ہوں تو پودوں کے درمیان کام نہ کریں۔",
+        "پتوں کے بجائے جڑوں کے قریب مٹی کو پانی دیں۔",
+        "پودوں کے درمیان اتنا فاصلہ رکھیں کہ ہوا گزر سکے۔",
+        "اگلے موسم میں اسی جگہ شملہ مرچ، ٹماٹر یا آلو نہ لگائیں۔"
+      ],
+      "officer": "کوئی بھی سپرے استعمال کرنے سے پہلے اپنے مقامی زرعی افسر سے مشورہ کریں۔"
+    }
+  },
+  "Pepper,_bell___healthy": {
+    "en": {
+      "steps": [
+        "Your pepper plant looks healthy. Keep up the good care.",
+        "Water the soil near the roots, not the leaves.",
+        "Leave enough space between plants so air can move.",
+        "Check the leaves every few days for spots or curling.",
+        "Change the crop in each bed every season."
+      ]
+    },
+    "ur": {
+      "steps": [
+        "آپ کا شملہ مرچ کا پودا صحت مند لگتا ہے۔ اسی طرح دیکھ بھال جاری رکھیں۔",
+        "پتوں کے بجائے جڑوں کے قریب مٹی کو پانی دیں۔",
+        "پودوں کے درمیان اتنا فاصلہ رکھیں کہ ہوا گزر سکے۔",
+        "ہر چند دن بعد پتوں میں دھبوں یا مڑنے کی علامات دیکھیں۔",
+        "ہر موسم میں کیاری کی فصل بدل کر لگائیں۔"
+      ]
+    }
+  },
+  "Potato___Early_blight": {
+    "en": {
+      "steps": [
+        "Remove spotted lower leaves and throw them away, far from the field.",
+        "Avoid watering from above. Water the soil near the roots in the morning.",
+        "Cover the soil around the plants with straw or dry leaves so mud does not splash onto the leaves.",
+        "Leave enough space between plants so air can move.",
+        "Rotate crops. Do not plant potatoes or tomatoes in the same place next season."
+      ],
+      "officer": "Ask a local agriculture officer before using any spray."
+    },
+    "ur": {
+      "steps": [
+        "دھبوں والے نچلے پتے توڑ کر کھیت سے دور پھینک دیں۔",
+        "اوپر سے پانی دینے سے بچیں۔ صبح کے وقت جڑوں کے قریب مٹی کو پانی دیں۔",
+        "پودوں کے گرد مٹی کو بھوسے یا خشک پتوں سے ڈھانپ دیں تاکہ مٹی کے چھینٹے پتوں پر نہ پڑیں۔",
+        "پودوں کے درمیان اتنا فاصلہ رکھیں کہ ہوا گزر سکے۔",
+        "فصلوں کی گردش کریں۔ اگلے موسم میں اسی جگہ آلو یا ٹماٹر نہ لگائیں۔"
+      ],
+      "officer": "کوئی بھی سپرے استعمال کرنے سے پہلے اپنے مقامی زرعی افسر سے مشورہ کریں۔"
+    }
+  },
+  "Potato___healthy": {
+    "en": {
+      "steps": [
+        "Your potato plant looks healthy. Keep up the good care.",
+        "Water the soil near the roots in the morning, not the leaves.",
+        "Leave enough space between plants so air can move.",
+        "Check the leaves every few days for spots or yellowing.",
+        "Change the crop in each field every season."
+      ]
+    },
+    "ur": {
+      "steps": [
+        "آپ کا آلو کا پودا صحت مند لگتا ہے۔ اسی طرح دیکھ بھال جاری رکھیں۔",
+        "صبح کے وقت پتوں کے بجائے جڑوں کے قریب مٹی کو پانی دیں۔",
+        "پودوں کے درمیان اتنا فاصلہ رکھیں کہ ہوا گزر سکے۔",
+        "ہر چند دن بعد پتوں میں دھبوں یا پیلے پن کی علامات دیکھیں۔",
+        "ہر موسم میں کھیت کی فصل بدل کر لگائیں۔"
+      ]
+    }
+  },
+  "Potato___Late_blight": {
+    "en": {
+      "steps": [
+        "Late blight spreads fast in cool, wet weather. Act today.",
+        "Remove sick leaves or plants right away and throw them away, far from the field.",
+        "Do not store potatoes from sick plants together with healthy ones.",
+        "Avoid watering from above and leave enough space between plants so air can move.",
+        "Rotate crops. After harvest, remove any potatoes left in the field."
+      ],
+      "officer": "Ask a local agriculture officer before using any spray."
+    },
+    "ur": {
+      "steps": [
+        "لیٹ بلائٹ ٹھنڈے اور گیلے موسم میں تیزی سے پھیلتی ہے۔ آج ہی کارروائی کریں۔",
+        "بیمار پتے یا پودے فوراً ہٹا کر کھیت سے دور پھینک دیں۔",
+        "بیمار پودوں کے آلو صحت مند آلوؤں کے ساتھ ذخیرہ نہ کریں۔",
+        "اوپر سے پانی دینے سے بچیں اور پودوں کے درمیان اتنا فاصلہ رکھیں کہ ہوا گزر سکے۔",
+        "فصلوں کی گردش کریں۔ کٹائی کے بعد کھیت میں بچے ہوئے آلو نکال دیں۔"
+      ],
+      "officer": "کوئی بھی سپرے استعمال کرنے سے پہلے اپنے مقامی زرعی افسر سے مشورہ کریں۔"
+    }
+  },
+  "Tomato___Bacterial_spot": {
+    "en": {
+      "steps": [
+        "Remove spotted leaves and throw them away, far from the field.",
+        "Do not work among the plants when the leaves are wet.",
+        "Water the soil near the roots, not the leaves.",
+        "Leave enough space between plants so air can move.",
+        "Next season, do not plant tomatoes, peppers or potatoes in the same place."
+      ],
+      "officer": "Ask a local agriculture officer before using any spray."
+    },
+    "ur": {
+      "steps": [
+        "دھبوں والے پتے توڑ کر کھیت سے دور پھینک دیں۔",
+        "جب پتے گیلے ہوں تو پودوں کے درمیان کام نہ کریں۔",
+        "پتوں کے بجائے جڑوں کے قریب مٹی کو پانی دیں۔",
+        "پودوں کے درمیان اتنا فاصلہ رکھیں کہ ہوا گزر سکے۔",
+        "اگلے موسم میں اسی جگہ ٹماٹر، شملہ مرچ یا آلو نہ لگائیں۔"
+      ],
+      "officer": "کوئی بھی سپرے استعمال کرنے سے پہلے اپنے مقامی زرعی افسر سے مشورہ کریں۔"
+    }
+  },
+  "Tomato___Early_blight": {
+    "en": {
+      "steps": [
+        "Remove spotted lower leaves and throw them away, far from the field.",
+        "Avoid watering from above. Water the soil near the roots in the morning.",
+        "Cover the soil around the plants with straw or dry leaves so mud does not splash onto the leaves.",
+        "Leave enough space between plants so air can move.",
+        "Rotate crops. Do not plant tomatoes or potatoes in the same place next season."
+      ],
+      "officer": "Ask a local agriculture officer before using any spray."
+    },
+    "ur": {
+      "steps": [
+        "دھبوں والے نچلے پتے توڑ کر کھیت سے دور پھینک دیں۔",
+        "اوپر سے پانی دینے سے بچیں۔ صبح کے وقت جڑوں کے قریب مٹی کو پانی دیں۔",
+        "پودوں کے گرد مٹی کو بھوسے یا خشک پتوں سے ڈھانپ دیں تاکہ مٹی کے چھینٹے پتوں پر نہ پڑیں۔",
+        "پودوں کے درمیان اتنا فاصلہ رکھیں کہ ہوا گزر سکے۔",
+        "فصلوں کی گردش کریں۔ اگلے موسم میں اسی جگہ ٹماٹر یا آلو نہ لگائیں۔"
+      ],
+      "officer": "کوئی بھی سپرے استعمال کرنے سے پہلے اپنے مقامی زرعی افسر سے مشورہ کریں۔"
+    }
+  },
+  "Tomato___healthy": {
+    "en": {
+      "steps": [
+        "Your tomato plant looks healthy. Keep up the good care.",
+        "Water the soil near the roots in the morning, not the leaves.",
+        "Leave enough space between plants so air can move.",
+        "Check the leaves every few days for spots, curling or yellowing.",
+        "Change the crop in each bed every season."
+      ]
+    },
+    "ur": {
+      "steps": [
+        "آپ کا ٹماٹر کا پودا صحت مند لگتا ہے۔ اسی طرح دیکھ بھال جاری رکھیں۔",
+        "صبح کے وقت پتوں کے بجائے جڑوں کے قریب مٹی کو پانی دیں۔",
+        "پودوں کے درمیان اتنا فاصلہ رکھیں کہ ہوا گزر سکے۔",
+        "ہر چند دن بعد پتوں میں دھبوں، مڑنے یا پیلے پن کی علامات دیکھیں۔",
+        "ہر موسم میں کیاری کی فصل بدل کر لگائیں۔"
+      ]
+    }
+  },
+  "Tomato___Late_blight": {
+    "en": {
+      "steps": [
+        "Late blight spreads fast in cool, wet weather. Act today.",
+        "Remove sick leaves or plants right away and throw them away, far from the field.",
+        "Avoid watering from above. Water the soil near the roots in the morning.",
+        "Leave enough space between plants so air can move.",
+        "Rotate crops. Do not plant tomatoes or potatoes in the same place next season."
+      ],
+      "officer": "Ask a local agriculture officer before using any spray."
+    },
+    "ur": {
+      "steps": [
+        "لیٹ بلائٹ ٹھنڈے اور گیلے موسم میں تیزی سے پھیلتی ہے۔ آج ہی کارروائی کریں۔",
+        "بیمار پتے یا پودے فوراً ہٹا کر کھیت سے دور پھینک دیں۔",
+        "اوپر سے پانی دینے سے بچیں۔ صبح کے وقت جڑوں کے قریب مٹی کو پانی دیں۔",
+        "پودوں کے درمیان اتنا فاصلہ رکھیں کہ ہوا گزر سکے۔",
+        "فصلوں کی گردش کریں۔ اگلے موسم میں اسی جگہ ٹماٹر یا آلو نہ لگائیں۔"
+      ],
+      "officer": "کوئی بھی سپرے استعمال کرنے سے پہلے اپنے مقامی زرعی افسر سے مشورہ کریں۔"
+    }
+  },
+  "Tomato___Leaf_Mold": {
+    "en": {
+      "steps": [
+        "Leaf mold likes warm, damp air. Open up the plants so air can move.",
+        "Remove yellow or spotted leaves and throw them away, far from the field.",
+        "Remove extra lower leaves and side shoots to improve airflow.",
+        "Avoid watering from above. Water the soil near the roots in the morning so leaves dry fast.",
+        "If you grow under cover, open the sides or vents to let damp air out."
+      ],
+      "officer": "Ask a local agriculture officer before using any spray."
+    },
+    "ur": {
+      "steps": [
+        "لیف مولڈ گرم اور نم ہوا میں پھلتی ہے۔ پودوں کو کھلا رکھیں تاکہ ہوا گزر سکے۔",
+        "پیلے یا دھبوں والے پتے توڑ کر کھیت سے دور پھینک دیں۔",
+        "ہوا کی آمدورفت بہتر بنانے کے لیے نیچے کے اضافی پتے اور بغلی ٹہنیاں ہٹا دیں۔",
+        "اوپر سے پانی دینے سے بچیں۔ صبح کے وقت جڑوں کے قریب مٹی کو پانی دیں تاکہ پتے جلد خشک ہو جائیں۔",
+        "اگر آپ ڈھانپ کر فصل اگاتے ہیں تو اطراف یا روشن دان کھول دیں تاکہ نم ہوا باہر نکل سکے۔"
+      ],
+      "officer": "کوئی بھی سپرے استعمال کرنے سے پہلے اپنے مقامی زرعی افسر سے مشورہ کریں۔"
+    }
+  },
+  "Tomato___Septoria_leaf_spot": {
+    "en": {
+      "steps": [
+        "Remove spotted lower leaves and throw them away, far from the field.",
+        "Avoid watering from above. Water the soil near the roots in the morning.",
+        "Cover the soil around the plants with straw or dry leaves so mud does not splash onto the leaves.",
+        "Do not work among the plants when the leaves are wet.",
+        "Rotate crops. Do not plant tomatoes in the same place next season."
+      ],
+      "officer": "Ask a local agriculture officer before using any spray."
+    },
+    "ur": {
+      "steps": [
+        "دھبوں والے نچلے پتے توڑ کر کھیت سے دور پھینک دیں۔",
+        "اوپر سے پانی دینے سے بچیں۔ صبح کے وقت جڑوں کے قریب مٹی کو پانی دیں۔",
+        "پودوں کے گرد مٹی کو بھوسے یا خشک پتوں سے ڈھانپ دیں تاکہ مٹی کے چھینٹے پتوں پر نہ پڑیں۔",
+        "جب پتے گیلے ہوں تو پودوں کے درمیان کام نہ کریں۔",
+        "فصلوں کی گردش کریں۔ اگلے موسم میں اسی جگہ ٹماٹر نہ لگائیں۔"
+      ],
+      "officer": "کوئی بھی سپرے استعمال کرنے سے پہلے اپنے مقامی زرعی افسر سے مشورہ کریں۔"
+    }
+  },
+  "Tomato___Spider_mites Two-spotted_spider_mite": {
+    "en": {
+      "steps": [
+        "Spider mites are tiny and live under the leaves. Look for fine webs and tiny yellow dots on the leaves.",
+        "Remove badly damaged leaves and throw them away, far from the field.",
+        "Mites like hot, dry and dusty conditions. Keep the soil evenly moist near the roots and keep dust down.",
+        "Remove weeds around the plants. Mites can live on them.",
+        "Check nearby plants every few days for the same signs."
+      ],
+      "officer": "Ask a local agriculture officer before using any spray."
+    },
+    "ur": {
+      "steps": [
+        "مکڑی کے کیڑے (اسپائیڈر مائٹس) بہت چھوٹے ہوتے ہیں اور پتوں کے نیچے رہتے ہیں۔ پتوں پر باریک جالے اور چھوٹے پیلے نقطے دیکھیں۔",
+        "بری طرح متاثرہ پتے توڑ کر کھیت سے دور پھینک دیں۔",
+        "یہ کیڑے گرم، خشک اور دھول والے ماحول کو پسند کرتے ہیں۔ جڑوں کے قریب مٹی کو یکساں نم رکھیں اور دھول کم رکھیں۔",
+        "پودوں کے آس پاس سے جڑی بوٹیاں ہٹا دیں۔ کیڑے ان پر رہ سکتے ہیں۔",
+        "ہر چند دن بعد قریبی پودوں میں اسی طرح کی علامات دیکھیں۔"
+      ],
+      "officer": "کوئی بھی سپرے استعمال کرنے سے پہلے اپنے مقامی زرعی افسر سے مشورہ کریں۔"
+    }
+  },
+  "Tomato___Target_Spot": {
+    "en": {
+      "steps": [
+        "Remove spotted leaves and throw them away, far from the field.",
+        "Avoid watering from above. Water the soil near the roots in the morning.",
+        "Remove extra lower leaves and leave enough space between plants so air can move.",
+        "Cover the soil around the plants with straw or dry leaves so mud does not splash onto the leaves.",
+        "Rotate crops. Do not plant tomatoes in the same place next season."
+      ],
+      "officer": "Ask a local agriculture officer before using any spray."
+    },
+    "ur": {
+      "steps": [
+        "دھبوں والے پتے توڑ کر کھیت سے دور پھینک دیں۔",
+        "اوپر سے پانی دینے سے بچیں۔ صبح کے وقت جڑوں کے قریب مٹی کو پانی دیں۔",
+        "نیچے کے اضافی پتے ہٹا دیں اور پودوں کے درمیان اتنا فاصلہ رکھیں کہ ہوا گزر سکے۔",
+        "پودوں کے گرد مٹی کو بھوسے یا خشک پتوں سے ڈھانپ دیں تاکہ مٹی کے چھینٹے پتوں پر نہ پڑیں۔",
+        "فصلوں کی گردش کریں۔ اگلے موسم میں اسی جگہ ٹماٹر نہ لگائیں۔"
+      ],
+      "officer": "کوئی بھی سپرے استعمال کرنے سے پہلے اپنے مقامی زرعی افسر سے مشورہ کریں۔"
+    }
+  },
+  "Tomato___Tomato_mosaic_virus": {
+    "en": {
+      "steps": [
+        "Mosaic virus cannot be cured. Remove the whole sick plant and throw it away, far from the field.",
+        "Wash your hands with soap and clean your tools after touching sick plants.",
+        "Do not touch healthy plants after touching sick ones.",
+        "Remove weeds around the plants. They can carry the virus.",
+        "Rotate crops and keep old plant waste out of the field."
+      ],
+      "officer": "Ask a local agriculture officer before using any spray."
+    },
+    "ur": {
+      "steps": [
+        "موزیک وائرس کا علاج نہیں ہو سکتا۔ پورا بیمار پودا اکھاڑ کر کھیت سے دور پھینک دیں۔",
+        "بیمار پودوں کو چھونے کے بعد صابن سے ہاتھ دھوئیں اور اپنے اوزار صاف کریں۔",
+        "بیمار پودوں کو چھونے کے بعد صحت مند پودوں کو ہاتھ نہ لگائیں۔",
+        "پودوں کے آس پاس سے جڑی بوٹیاں ہٹا دیں۔ وہ وائرس اٹھا سکتی ہیں۔",
+        "فصلوں کی گردش کریں اور پرانے پودوں کا کچرا کھیت سے باہر رکھیں۔"
+      ],
+      "officer": "کوئی بھی سپرے استعمال کرنے سے پہلے اپنے مقامی زرعی افسر سے مشورہ کریں۔"
+    }
+  },
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+    "en": {
+      "steps": [
+        "Yellow leaf curl virus cannot be cured. Remove the whole sick plant and throw it away, far from the field.",
+        "Whiteflies spread this virus. Look under the leaves for tiny white flying insects.",
+        "Remove weeds around the field. They can hide whiteflies and the virus.",
+        "Cover young plants with fine insect nets and hang yellow sticky traps near the plants.",
+        "Rotate crops. Do not plant tomatoes next to old sick plants."
+      ],
+      "officer": "Ask a local agriculture officer before using any spray."
+    },
+    "ur": {
+      "steps": [
+        "پیلے پتوں کے مڑنے کے وائرس کا علاج نہیں ہو سکتا۔ پورا بیمار پودا اکھاڑ کر کھیت سے دور پھینک دیں۔",
+        "یہ وائرس سفید مکھی پھیلاتی ہے۔ پتوں کے نیچے چھوٹے سفید اڑنے والے کیڑے دیکھیں۔",
+        "کھیت کے آس پاس سے جڑی بوٹیاں ہٹا دیں۔ ان میں سفید مکھی اور وائرس چھپ سکتے ہیں۔",
+        "چھوٹے پودوں کو باریک کیڑا روک جالی سے ڈھانپ دیں اور پودوں کے قریب پیلے چپکنے والے جال لٹکائیں۔",
+        "فصلوں کی گردش کریں۔ ٹماٹر کو پرانے بیمار پودوں کے ساتھ نہ لگائیں۔"
+      ],
+      "officer": "کوئی بھی سپرے استعمال کرنے سے پہلے اپنے مقامی زرعی افسر سے مشورہ کریں۔"
+    }
+  }
+}

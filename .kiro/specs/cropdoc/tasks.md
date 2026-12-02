@@ -1,4 +1,4 @@
-# Implementation Plan: CropDoc
+﻿# Implementation Plan: CropDoc
 
 Tasks are ordered by priority tier. Each task is small and can run on its own. A property test sits in the same task as the logic it checks. Run `npm test` after each task.
 
@@ -29,51 +29,51 @@ Tier 3 (tasks 25 to 29) is cuttable. Tiers 1 and 2 must work without it.
   - Add a one-line note to `README.md`: ".kiro/specs and .kiro/steering must stay committed and never ignored."
   - _Requirements: 11.3_
 
-- [ ] 4. Confidence rule with property test
-  - [ ] 4.1 Write `src/core/confidence.ts`: `CONFIDENCE_THRESHOLD = 0.7` and `decide(p)`. The `retake` variant carries only `confidence`, no label.
-  - [ ] 4.2 Write `src/core/confidence.test.ts` (fast-check): for any `c` in [0,1], `decide` returns `retake` iff `c < 0.7`; a `retake` result has no `label` field; exactly 0.7 is a diagnosis.
+- [x] 4. Confidence rule with property test
+  - [x] 4.1 Write `src/core/confidence.ts`: `CONFIDENCE_THRESHOLD = 0.7` and `decide(p)`. The `retake` variant carries only `confidence`, no label.
+  - [x] 4.2 Write `src/core/confidence.test.ts` (fast-check): for any `c` in [0,1], `decide` returns `retake` iff `c < 0.7`; a `retake` result has no `label` field; exactly 0.7 is a diagnosis.
   - _Requirements: 4.1, 4.2, 4.5, 10.2.1_
 
-- [ ] 5. Top-1 selection with property test
-  - [ ] 5.1 Write `src/core/topk.ts`: `argmaxTop1(scores)` with lowest index on ties, throws on empty, treats NaN as lowest.
-  - [ ] 5.2 Write `src/core/topk.test.ts`: the chosen value is the max; no lower index holds the same max; the result is deterministic.
+- [x] 5. Top-1 selection with property test
+  - [x] 5.1 Write `src/core/topk.ts`: `argmaxTop1(scores)` with lowest index on ties, throws on empty, treats NaN as lowest.
+  - [x] 5.2 Write `src/core/topk.test.ts`: the chosen value is the max; no lower index holds the same max; the result is deterministic.
   - _Requirements: 2.3, 2.4, 10.2.3_
 
-- [ ] 6. Asset URL helper with property test
-  - [ ] 6.1 Write `src/core/assetUrl.ts`: `joinBase(base, path)` (pure) and `assetUrl(path)` which calls `joinBase(import.meta.env.BASE_URL, path)`. `joinBase` always produces exactly one `/` between base and path and never doubles slashes.
-  - [ ] 6.2 Write `src/core/assetUrl.test.ts`: for any base that ends with `/` and any relative path without a leading `/`, the result is `base + path`; the result never contains `//` after the first character (except in a `http://` style base); a path given with a leading `/` is treated like one without.
-  - [ ] 6.3 Add an ESLint rule or a test that greps `src/` for string literals like `'/model/`, `'/fonts/` and `'/data/` and fails if it finds any.
+- [x] 6. Asset URL helper with property test
+  - [x] 6.1 Write `src/core/assetUrl.ts`: `joinBase(base, path)` (pure) and `assetUrl(path)` which calls `joinBase(import.meta.env.BASE_URL, path)`. `joinBase` always produces exactly one `/` between base and path and never doubles slashes.
+  - [x] 6.2 Write `src/core/assetUrl.test.ts`: for any base that ends with `/` and any relative path without a leading `/`, the result is `base + path`; the result never contains `//` after the first character (except in a `http://` style base); a path given with a leading `/` is treated like one without.
+  - [x] 6.3 Add an ESLint rule or a test that greps `src/` for string literals like `'/model/`, `'/fonts/` and `'/data/` and fails if it finds any.
   - _Requirements: 2.11_
 
-- [ ] 7. Image normalisation with property test
-  - [ ] 7.1 Write `src/core/normalise.ts`: `normalisePixels(rgba)` drops alpha and divides each channel by 255. Nothing else (no mean or std, no [-1,1] scaling).
-  - [ ] 7.2 Write `src/core/normalise.test.ts`: every output is in [0,1]; output length is `pixels * 3`; a 224x224 RGBA input gives 150528 values; 0 maps to 0 and 255 maps to 1.
+- [x] 7. Image normalisation with property test
+  - [x] 7.1 Write `src/core/normalise.ts`: `normalisePixels(rgba)` drops alpha and divides each channel by 255. Nothing else (no mean or std, no [-1,1] scaling).
+  - [x] 7.2 Write `src/core/normalise.test.ts`: every output is in [0,1]; output length is `pixels * 3`; a 224x224 RGBA input gives 150528 values; 0 maps to 0 and 255 maps to 1.
   - _Requirements: 2.1, 2.2, 10.2.5_
 
-- [ ] 8. Label parsing and lookup with property test
-  - [ ] 8.1 Add `src/data/classes.ts` with the 15 PlantVillage labels in the form `Crop___Condition` (Tomato 10, Potato 3, Pepper 2), using the exact PlantVillage names (for example `Pepper,_bell___Bacterial_spot`, `Tomato___Tomato_Yellow_Leaf_Curl_Virus`). Confirm them against the real `labels.json` when it arrives.
-  - [ ] 8.2 Write `src/core/labels.ts`: `parseLabel(label)` returns `{ crop, condition, isHealthy }` or `null`; `lookupTreatment(label, treatments)` returns the entry or `null`. Neither throws.
-  - [ ] 8.3 Write `src/core/labels.test.ts`: all 15 labels parse with the right crop and healthy flag (exactly 3 healthy); any random string does not throw; unknown labels return `null`.
+- [x] 8. Label parsing and lookup with property test
+  - [x] 8.1 Add `src/data/classes.ts` with the 15 PlantVillage labels in the form `Crop___Condition` (Tomato 10, Potato 3, Pepper 2), using the exact PlantVillage names (for example `Pepper,_bell___Bacterial_spot`, `Tomato___Tomato_Yellow_Leaf_Curl_Virus`). Confirm them against the real `labels.json` when it arrives.
+  - [x] 8.2 Write `src/core/labels.ts`: `parseLabel(label)` returns `{ crop, condition, isHealthy }` or `null`; `lookupTreatment(label, treatments)` returns the entry or `null`. Neither throws.
+  - [x] 8.3 Write `src/core/labels.test.ts`: all 15 labels parse with the right crop and healthy flag (exactly 3 healthy); any random string does not throw; unknown labels return `null`.
   - _Requirements: 5.6, 5.7, 10.2.2_
 
-- [ ] 9. Label-count check with property test
-  - [ ] 9.1 Write `assertLabelCount(labelsLength, outputLength)` in `src/core/labels.ts`. It throws `LabelMismatchError` iff the two numbers differ. It takes plain numbers, so it works for any model type.
-  - [ ] 9.2 Add a property test in `labels.test.ts`: for any two non-negative integers, it throws iff they differ; it never throws when they are equal.
+- [x] 9. Label-count check with property test
+  - [x] 9.1 Write `assertLabelCount(labelsLength, outputLength)` in `src/core/labels.ts`. It throws `LabelMismatchError` iff the two numbers differ. It takes plain numbers, so it works for any model type.
+  - [x] 9.2 Add a property test in `labels.test.ts`: for any two non-negative integers, it throws iff they differ; it never throws when they are equal.
   - _Requirements: 2.7, 2.9, 10.2.2_
 
-- [ ] 10. Treatments data (English and Urdu) with safety tests
-  - [ ] 10.1 Write `src/data/treatments.json` for all 15 classes, each with `en` and `ur`, shaped `{ steps: string[], officer?: string }`.
+- [x] 10. Treatments data (English and Urdu) with safety tests
+  - [x] 10.1 Write `src/data/treatments.json` for all 15 classes, each with `en` and `ur`, shaped `{ steps: string[], officer?: string }`.
     - Text stays general: remove infected leaves, avoid overhead watering, improve airflow, rotate crops.
     - No chemical names, no products, no doses.
     - Every disease entry has the `officer` line ("Ask a local agriculture officer before using any spray.") in both languages. Healthy entries have care tips and no `officer`.
-  - [ ] 10.2 Write `src/data/treatments.test.ts`: all 15 labels present; non-empty `en` and `ur` steps; every disease entry has a non-empty `officer` in both languages; no text matches a dose pattern (`\d\s*(ml|g|kg|l|ppm|%)`) or a short chemical blocklist; for any label from `classes.ts`, lookup is non-null.
-  - [ ] 10.3 Mark the Urdu text for review by a native speaker in `README.md`.
+  - [x] 10.2 Write `src/data/treatments.test.ts`: all 15 labels present; non-empty `en` and `ur` steps; every disease entry has a non-empty `officer` in both languages; no text matches a dose pattern (`\d\s*(ml|g|kg|l|ppm|%)`) or a short chemical blocklist; for any label from `classes.ts`, lookup is non-null.
+  - [x] 10.3 Mark the Urdu text for review by a native speaker in `README.md`.
   - _Requirements: 5.4, 5.5, 5.5.1 to 5.5.4, 10.2.2_
 
-- [ ] 11. Predictor interface and mock predictor
-  - [ ] 11.1 Write `src/adapters/predictor.ts` with the `Predictor` interface (`kind`, `load()`, `predict(pixels)`).
-  - [ ] 11.2 Write `src/adapters/mockPredictor.ts`: deterministic for a given input; three scenarios: disease 0.92, healthy 0.88, low confidence 0.41; `setScenario()` for tests.
-  - [ ] 11.3 Write `src/adapters/mockPredictor.test.ts`: the same input gives the same output; every returned label is in the 15-class list; confidence is in [0,1].
+- [x] 11. Predictor interface and mock predictor
+  - [x] 11.1 Write `src/adapters/predictor.ts` with the `Predictor` interface (`kind`, `load()`, `predict(pixels)`).
+  - [x] 11.2 Write `src/adapters/mockPredictor.ts`: deterministic for a given input; three scenarios: disease 0.92, healthy 0.88, low confidence 0.41; `setScenario()` for tests.
+  - [x] 11.3 Write `src/adapters/mockPredictor.test.ts`: the same input gives the same output; every returned label is in the 15-class list; confidence is in [0,1].
   - _Requirements: 3.1, 3.2, 3.4_
 
 - [ ] 12. Real TFJS graph-model predictor
