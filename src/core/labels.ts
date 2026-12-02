@@ -27,6 +27,17 @@ export function lookupTreatment(
   return Object.hasOwn(treatments, label) ? treatments[label] : null
 }
 
+/**
+ * Validate the parsed content of labels.json: a non-empty list of non-empty strings.
+ * Returns a copy of the list, or null if the shape is wrong. Never throws.
+ * The order must be kept as is: label i is the class for model output i.
+ */
+export function parseLabelsJson(raw: unknown): string[] | null {
+  if (!Array.isArray(raw) || raw.length === 0) return null
+  if (!raw.every((item) => typeof item === 'string' && item !== '')) return null
+  return [...(raw as string[])]
+}
+
 /** Thrown when labels.json does not have one entry per model output. */
 export class LabelMismatchError extends Error {
   readonly labelsLength: number

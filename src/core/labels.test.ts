@@ -6,6 +6,7 @@ import {
   LabelMismatchError,
   lookupTreatment,
   parseLabel,
+  parseLabelsJson,
 } from './labels'
 import type { TreatmentEntry } from './types'
 
@@ -108,6 +109,33 @@ describe('lookupTreatment', () => {
     )
     for (const key of ['__proto__', 'constructor', 'toString', 'hasOwnProperty']) {
       expect(lookupTreatment(key, table)).toBeNull()
+    }
+  })
+})
+
+describe('parseLabelsJson', () => {
+  it('keeps any non-empty list of non-empty strings, in the same order', () => {
+    fc.assert(
+      fc.property(fc.array(fc.string({ minLength: 1 }), { minLength: 1 }), (list) => {
+        expect(parseLabelsJson(list)).toEqual(list)
+      }),
+    )
+    expect(parseLabelsJson([...CLASS_LABELS])).toEqual([...CLASS_LABELS])
+  })
+
+  it('returns null for anything that is not such a list, and never throws', () => {
+    fc.assert(
+      fc.property(fc.anything(), (raw) => {
+        const result = parseLabelsJson(raw)
+        if (result !== null) {
+          expect(Array.isArray(raw)).toBe(true)
+          expect(result.length).toBeGreaterThan(0)
+          expect(result.every((s) => typeof s === 'string' && s !== '')).toBe(true)
+        }
+      }),
+    )
+    for (const bad of [null, undefined, {}, 'a', 5, [], [''], ['a', 1], ['a', null]]) {
+      expect(parseLabelsJson(bad)).toBeNull()
     }
   })
 })
