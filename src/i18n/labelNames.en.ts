@@ -1,4 +1,3 @@
-import { parseLabel } from '../core/labels'
 import type { ClassLabel } from '../data/classes'
 
 export interface LabelNames {
@@ -9,8 +8,8 @@ export interface LabelNames {
 }
 
 /**
- * English display names for the 15 class labels. The label strings are the keys.
- * The Urdu names and the language switch come with the i18n tables (task 19).
+ * English display names. The 15 real label strings are the keys, and the type makes a missing label a compile error.
+ * The Urdu table (labelNames.ur.ts) has the same keys.
  */
 export const LABEL_NAMES_EN: Record<ClassLabel, LabelNames> = {
   'Pepper,_bell___Bacterial_spot': { crop: 'Pepper', disease: 'Bacterial spot' },
@@ -28,23 +27,4 @@ export const LABEL_NAMES_EN: Record<ClassLabel, LabelNames> = {
   'Tomato___Target_Spot': { crop: 'Tomato', disease: 'Target spot' },
   'Tomato___Tomato_mosaic_virus': { crop: 'Tomato', disease: 'Mosaic virus' },
   'Tomato___Tomato_Yellow_Leaf_Curl_Virus': { crop: 'Tomato', disease: 'Yellow leaf curl virus' },
-}
-
-function tidy(text: string): string {
-  return text.replace(/[_,]+/g, ' ').replace(/\s+/g, ' ').trim()
-}
-
-/**
- * Display names for any label. Known labels use the table above. An unknown label
- * (for example from a different model) gets readable names built from the label text.
- * Never throws and never returns an empty crop name.
- */
-export function displayNamesEn(label: string): LabelNames {
-  if (Object.hasOwn(LABEL_NAMES_EN, label)) return LABEL_NAMES_EN[label as ClassLabel]
-  const parsed = parseLabel(label)
-  if (parsed === null) return { crop: 'Unknown plant', disease: tidy(String(label)) || 'Unknown' }
-  return {
-    crop: tidy(parsed.crop) || 'Unknown plant',
-    disease: parsed.isHealthy ? 'Healthy' : tidy(parsed.condition) || 'Unknown',
-  }
 }

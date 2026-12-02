@@ -2,7 +2,7 @@ import { formatPercent } from '../../core/format'
 import { lookupTreatment, parseLabel } from '../../core/labels'
 import type { Prediction } from '../../core/types'
 import { treatments } from '../../data/treatmentsData'
-import { displayNamesEn } from '../../i18n/labelNames.en'
+import { useI18n } from '../../i18n/i18nContext'
 import { BigButton } from '../components/BigButton'
 import { DemoNote } from '../components/DemoNote'
 import { SeverityBadge } from '../components/SeverityBadge'
@@ -12,49 +12,60 @@ interface DiagnosisScreenProps {
   /** A prediction that already passed the 70% confidence check. */
   prediction: Prediction
   demoMode: boolean
-  onScanAnother: () => void
+  /** The one big button under the result, for example "Scan another leaf" or "Back". */
+  action: { label: string; onClick: () => void }
+  /** Set when showing a saved scan from the history: when it was scanned and its small photo. */
+  saved?: { at: number; thumb: string }
 }
 
-/** Crop, disease, confidence, severity and the treatment plan for one diagnosis. */
-export function DiagnosisScreen({ prediction, demoMode, onScanAnother }: DiagnosisScreenProps) {
+/** Crop, disease, confidence, severity and the treatment plan for one diagnosis, in the chosen language. */
+export function DiagnosisScreen({ prediction, demoMode, action, saved }: DiagnosisScreenProps) {
+  const { t, lang, names, date } = useI18n()
   const healthy = parseLabel(prediction.label)?.isHealthy ?? false
-  const names = displayNamesEn(prediction.label)
-  const plan = lookupTreatment(prediction.label, treatments)?.en
+  const { crop, disease } = names(prediction.label)
+  const plan = lookupTreatment(prediction.label, treatments)?.[lang]
 
   return (
     <main className="screen">
-      <h1>Diagnosis</h1>
+      <h1>{t.diagnosisTitle}</h1>
 
       {demoMode && <DemoNote />}
 
       <section className="card diagnosis">
+        {saved !== undefined && <img className="diagnosis__photo" src={saved.thumb} alt={t.historyThumbAlt} />}
         <dl className="facts">
           <div>
-            <dt>Crop</dt>
-            <dd>{names.crop}</dd>
+            <dt>{t.factCrop}</dt>
+            <dd>{crop}</dd>
           </div>
           <div>
-            <dt>Result</dt>
-            <dd className="facts__main">{names.disease}</dd>
+            <dt>{t.factResult}</dt>
+            <dd className="facts__main">{disease}</dd>
           </div>
           <div>
-            <dt>Confidence</dt>
+            <dt>{t.factConfidence}</dt>
             <dd>{formatPercent(prediction.confidence)}</dd>
           </div>
+          {saved !== undefined && (
+            <div>
+              <dt>{t.factDate}</dt>
+              <dd>{date(saved.at)}</dd>
+            </div>
+          )}
         </dl>
-        <SeverityBadge severity={healthy ? 'healthy' : 'disease'} label={healthy ? 'Healthy' : 'Disease detected'} />
+        <SeverityBadge severity={healthy ? 'healthy' : 'disease'} label={healthy ? t.healthy : t.severityDisease} />
       </section>
 
       {plan ? (
-        <TreatmentList title={healthy ? 'Care Tips' : 'Treatment Plan'} steps={plan.steps} officer={plan.officer} />
+        <TreatmentList title={healthy ? t.careTips : t.treatmentPlan} steps={plan.steps} officer={plan.officer} />
       ) : (
         <section className="card">
-          <h2>Treatment Plan</h2>
-          <p>No advice is available for this result yet. Please ask a local agriculture officer.</p>
+          <h2>{t.treatmentPlan}</h2>
+          <p>{t.noTreatment}</p>
         </section>
       )}
 
-      <BigButton onClick={onScanAnother}>Scan another leaf</BigButton>
+      <BigButton onClick={action.onClick}>{action.label}</BigButton>
     </main>
   )
 }

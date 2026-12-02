@@ -3,9 +3,10 @@ import { createPredictor } from '../adapters/createPredictor'
 import { loadScanImage } from '../adapters/imageLoader'
 import { MockPredictor, parseMockScenario } from '../adapters/mockPredictor'
 import { decide } from '../core/confidence'
+import { createEntry } from '../core/history'
 import { classifyScanError } from '../core/scanError'
 import { INITIAL_SCREEN, nextScreen } from '../core/screenFlow'
-import type { Predictor } from '../core/types'
+import type { HistoryEntry, Predictor } from '../core/types'
 
 /**
  * Pick and load the predictor. The mock is used only when model.json is missing.
@@ -25,8 +26,13 @@ function nextPaint(): Promise<void> {
   return new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)))
 }
 
+interface UseScanOptions {
+  /** Called once for every diagnosis (never for a Retake or an error), so it can be saved to the history. */
+  onDiagnosis?: (entry: HistoryEntry) => void
+}
+
 /** Runs a scan and owns the screen state machine (see core/screenFlow.ts). */
-export function useScan() {
+export function useScan({ onDiagnosis }: UseScanOptions = {}) {
   const [screen, dispatch] = useReducer(nextScreen, INITIAL_SCREEN)
   const [predictorKind, setPredictorKind] = useState<Predictor['kind'] | null>(null)
   const predictorRef = useRef<Promise<Predictor> | null>(null)
@@ -63,7 +69,11 @@ export function useScan() {
         await nextPaint()
         const [predictor, image] = await Promise.all([ensurePredictor(), loadScanImage(file)])
         const prediction = await predictor.predict(image.pixels)
-        dispatch({ type: 'scanDone', decision: decide(prediction) })
+        const decision = decide(prediction)
+        if (decision.kind === 'diagnosis') {
+          onDiagnosis?.(createEntry(decision.prediction, image.thumb, Date.now(), Math.random().toString(36).slice(2, 8)))
+        }
+        dispatch({ type: 'scanDone', decision })
       } catch (error) {
         console.error('Scan failed', error)
         dispatch({ type: 'scanFailed', kind: classifyScanError(error) })
@@ -71,10 +81,13 @@ export function useScan() {
         busyRef.current = false
       }
     },
-    [ensurePredictor],
+    [ensurePredictor, onDiagnosis],
   )
 
   const backToHome = useCallback(() => dispatch({ type: 'backToHome' }), [])
+  const openHistory = useCallback(() => dispatch({ type: 'openHistory' }), [])
+  const openEntry = useCallback((entry: HistoryEntry) => dispatch({ type: 'openEntry', entry }), [])
+  const closeEntry = useCallback(() => dispatch({ type: 'closeEntry' }), [])
 
-  return { screen, predictorKind, startScan, backToHome }
+  return { screen, predictorKind, startScan, backToHome, openHistory, openEntry, closeEntry }
 }

@@ -1,3 +1,4 @@
+import { useI18n } from '../../i18n/i18nContext'
 import { BigButton } from '../components/BigButton'
 
 interface RetakeScreenProps {
@@ -9,23 +10,24 @@ interface RetakeScreenProps {
  * It takes no prediction, so it cannot show a crop, a disease or a treatment.
  */
 export function RetakeScreen({ onRetake }: RetakeScreenProps) {
+  const { t } = useI18n()
   return (
     <main className="screen">
       <header>
-        <h1>Retake Photo</h1>
-        <p className="lead">We are not sure about this leaf. Please take a new photo.</p>
+        <h1>{t.retakeTitle}</h1>
+        <p className="lead">{t.retakeLead}</p>
       </header>
 
       <section className="card">
-        <h2>Tips for a good photo</h2>
+        <h2>{t.retakeTipsTitle}</h2>
         <ul className="tips">
-          <li>Use good light.</li>
-          <li>Show one leaf only.</li>
-          <li>Fill the frame with the leaf.</li>
+          <li>{t.tipLight}</li>
+          <li>{t.tipOneLeaf}</li>
+          <li>{t.tipFillFrame}</li>
         </ul>
       </section>
 
-      <BigButton onClick={onRetake}>Retake Photo</BigButton>
+      <BigButton onClick={onRetake}>{t.retakeButton}</BigButton>
     </main>
   )
 }

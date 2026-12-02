@@ -1,8 +1,31 @@
 import fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
-import { formatPercent } from './format'
+import { formatDate, formatPercent } from './format'
+import { LANGS } from './lang'
 
 const percent = (s: string) => Number(s.slice(0, -1))
+
+describe('formatDate', () => {
+  it('gives a non-empty string for any valid time, in both languages', () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 0, max: 4_102_444_800_000 }), fc.constantFrom(...LANGS), (t, lang) => {
+        expect(formatDate(t, lang).length).toBeGreaterThan(0)
+      }),
+    )
+  })
+
+  it('returns an empty string, and does not throw, for an invalid time', () => {
+    for (const bad of [Number.NaN, Number.POSITIVE_INFINITY, 1e20, -1e20]) {
+      for (const lang of LANGS) expect(formatDate(bad, lang)).toBe('')
+    }
+  })
+
+  it('formats English and Urdu differently', () => {
+    const t = Date.UTC(2026, 11, 1, 9, 30)
+    expect(formatDate(t, 'en')).not.toBe(formatDate(t, 'ur'))
+    expect(formatDate(t, 'en')).toMatch(/2026/)
+  })
+})
 
 describe('formatPercent', () => {
   it('gives a whole number from 0 to 100 followed by "%"', () => {

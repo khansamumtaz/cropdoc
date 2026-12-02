@@ -124,39 +124,40 @@ Tier 3 (tasks 25 to 29) is cuttable. Tiers 1 and 2 must work without it.
 
 ## Tier 2: Language and history (Requirements 6 and 7)
 
-- [ ] 19. i18n strings with parity test
-  - [ ] 19.1 Write `src/i18n/strings.en.ts` and `strings.ur.ts` with one shared key type, so a missing key is a compile error. Include screen text, tips, errors, crop names, disease names, Leafy lines.
-  - [ ] 19.2 Write `src/i18n/strings.test.ts`: key sets are equal; all values are non-empty; every one of the 15 labels has a display name in both languages.
+- [x] 19. i18n strings with parity test
+  - [x] 19.1 Write `src/i18n/strings.en.ts` and `strings.ur.ts` with one shared key type, so a missing key is a compile error. Include screen text, tips, errors, crop names, disease names, Leafy lines.
+  - [x] 19.2 Write `src/i18n/strings.test.ts`: key sets are equal; all values are non-empty; every one of the 15 labels has a display name in both languages.
   - _Requirements: 6.4, 10.4_
 
-- [ ] 20. Language provider, RTL and Naskh font
-  - [ ] 20.1 Write the pure helper `parseLang(raw)` returning `'en'` or `'ur'` (default `'en'`) and a fast-check test: any string gives a valid language and never throws.
-  - [ ] 20.2 Write `I18nProvider` and a `useI18n` hook. On change it sets `document.documentElement.lang` and `dir` and saves to `localStorage` (`cropdoc.lang`). No page reload.
-  - [ ] 20.3 Add `LanguageSwitch` ("English / اردو") on every screen.
-  - [ ] 20.4 Add the Noto Naskh Arabic woff2 subset in `public/fonts/` and an `@font-face` rule whose URL is built from `BASE_URL`, used for Urdu only. No Nastaliq.
-  - [ ] 20.5 Replace hard-coded English in all screens with `t(key)`. Flip directional icons under `[dir=rtl]`. Format dates with `Intl.DateTimeFormat` (`ur-PK` or `en-GB`).
+- [ ] 20. Language provider, RTL and Naskh font (20.6, the manual check, is still open)
+  - [x] 20.1 Write the pure helper `parseLang(raw)` returning `'en'` or `'ur'` (default `'en'`) and a fast-check test: any string gives a valid language and never throws.
+  - [x] 20.2 Write `I18nProvider` and a `useI18n` hook. On change it sets `document.documentElement.lang` and `dir` and saves to `localStorage` (`cropdoc.lang`). No page reload.
+  - [x] 20.3 Add `LanguageSwitch` ("English / اردو") on every screen.
+  - [x] 20.4 Add the Noto Naskh Arabic woff2 subset in `public/fonts/` and an `@font-face` rule whose URL is built from `BASE_URL`, used for Urdu only. No Nastaliq.
+  - [x] 20.5 Replace hard-coded English in all screens with `t(key)`. Flip directional icons under `[dir=rtl]`. Format dates with `Intl.DateTimeFormat` (`ur-PK` or `en-GB`).
   - [ ] 20.6 Manual check of every screen in Urdu at 360 px width.
   - _Requirements: 6.1 to 6.7_
 
-- [ ] 21. History logic with property test
-  - [ ] 21.1 Write `src/core/history.ts`: `MAX_HISTORY = 20`, `addEntry(history, entry)` (newest first, at most 20, returns a new array), `parseHistory(raw)` (validates shape, returns `[]` on any error).
-  - [ ] 21.2 Write `src/core/history.test.ts`: for any sequence of adds, length is at most 20, order is newest first, and the kept entries are the last 20 added in reverse order; `parseHistory` returns `[]` for any garbage string and never throws; a `JSON.stringify` then `parseHistory` round trip keeps valid entries.
+- [x] 21. History logic with property test
+  - [x] 21.1 Write `src/core/history.ts`: `MAX_HISTORY = 20`, `addEntry(history, entry)` (newest first, at most 20, returns a new array), `parseHistory(raw)` (validates shape, returns `[]` on any error).
+  - [x] 21.2 Write `src/core/history.test.ts`: for any sequence of adds, length is at most 20, order is newest first, and the kept entries are the last 20 added in reverse order; `parseHistory` returns `[]` for any garbage string and never throws; a `JSON.stringify` then `parseHistory` round trip keeps valid entries.
   - _Requirements: 7.1 to 7.3, 7.8, 10.2.4_
 
-- [ ] 22. History storage adapter
-  - [ ] 22.1 Write `src/adapters/historyStorage.ts`: key `cropdoc.history.v1`, all reads and writes in try/catch. On a quota error drop the oldest entry and retry once, then keep the history in memory.
-  - [ ] 22.2 Save an entry only when `decide` returns a diagnosis (label, confidence, thumbnail, timestamp).
+- [x] 22. History storage adapter
+  - [x] 22.1 Write `src/adapters/historyStorage.ts`: key `cropdoc.history.v1`, all reads and writes in try/catch. On a quota error drop the oldest entry and retry once, then keep the history in memory.
+  - [x] 22.2 Save an entry only when `decide` returns a diagnosis (label, confidence, thumbnail, timestamp).
   - _Requirements: 7.1, 7.4, 7.8, 4.6_
 
-- [ ] 23. History screen
-  - [ ] 23.1 List up to 20 entries with thumbnail, crop and result, and a date formatted for the selected language.
-  - [ ] 23.2 Tap an entry to open its Diagnosis screen from saved data (back returns to History).
-  - [ ] 23.3 "Clear history" with a confirmation step.
-  - [ ] 23.4 Add the History link on Home.
+- [x] 23. History screen
+  - [x] 23.1 List up to 20 entries with thumbnail, crop and result, and a date formatted for the selected language.
+  - [x] 23.2 Tap an entry to open its Diagnosis screen from saved data (back returns to History).
+  - [x] 23.3 "Clear history" with a confirmation step.
+  - [x] 23.4 Add the History link on Home.
   - _Requirements: 1.6, 7.5 to 7.7_
 
 - [ ] 24. Checkpoint: Tier 2 done
   - Run `npm test`, `npm run lint` and `npm run build`. Check English and Urdu, add 21 scans with the mock and confirm only 20 remain. Ask the user if questions come up.
+  - Status: tests, `tsc -b`, lint and build pass. The 20-entry limit is covered by property tests, not by a browser run. Still open: the manual browser checks (20.6 and the 21-scan check), plus 14.4 and 17.3 from Tier 1.
 
 ## Tier 3: Leafy and offline (Requirements 8 and 9). Cuttable.
 

@@ -1,4 +1,5 @@
 import { useRef, type ChangeEvent } from 'react'
+import { useI18n } from '../../i18n/i18nContext'
 import { BigButton } from '../components/BigButton'
 import { DemoNote } from '../components/DemoNote'
 
@@ -6,6 +7,7 @@ interface HomeScreenProps {
   /** True when the mock predictor is active. */
   demoMode: boolean
   onPhoto: (file: File) => void
+  onOpenHistory: () => void
 }
 
 function CameraIcon() {
@@ -27,12 +29,22 @@ function GalleryIcon() {
   )
 }
 
+function HistoryIcon() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  )
+}
+
 /**
  * "Scan a Leaf": one big button for the camera and one for the gallery.
  * The camera button uses a file input with `capture`. The browser or phone handles the camera
  * permission and falls back to the file picker if there is no camera, so the gallery button always works.
  */
-export function HomeScreen({ demoMode, onPhoto }: HomeScreenProps) {
+export function HomeScreen({ demoMode, onPhoto, onOpenHistory }: HomeScreenProps) {
+  const { t } = useI18n()
   const cameraInput = useRef<HTMLInputElement>(null)
   const galleryInput = useRef<HTMLInputElement>(null)
 
@@ -45,18 +57,21 @@ export function HomeScreen({ demoMode, onPhoto }: HomeScreenProps) {
   return (
     <main className="screen">
       <header>
-        <h1>Scan a Leaf</h1>
-        <p className="lead">Take a photo of one leaf, or choose a photo from your gallery.</p>
+        <h1>{t.homeTitle}</h1>
+        <p className="lead">{t.homeLead}</p>
       </header>
 
       {demoMode && <DemoNote />}
 
       <div className="stack">
         <BigButton icon={<CameraIcon />} onClick={() => cameraInput.current?.click()}>
-          Take a Photo
+          {t.takePhoto}
         </BigButton>
         <BigButton variant="secondary" icon={<GalleryIcon />} onClick={() => galleryInput.current?.click()}>
-          Upload from Gallery
+          {t.uploadGallery}
+        </BigButton>
+        <BigButton variant="quiet" icon={<HistoryIcon />} onClick={onOpenHistory}>
+          {t.historyLink}
         </BigButton>
       </div>
 

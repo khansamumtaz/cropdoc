@@ -1,8 +1,8 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 interface BigButtonProps extends ComponentPropsWithoutRef<'button'> {
-  /** `primary` is white text on dark green. `secondary` is dark text on pale sage. */
-  variant?: 'primary' | 'secondary'
+  /** `primary` is white text on dark green. `secondary` is dark text on pale sage. `quiet` is dark text on white. */
+  variant?: 'primary' | 'secondary' | 'quiet'
   /** Decorative icon shown before the label. It is hidden from screen readers. */
   icon?: ReactNode
 }

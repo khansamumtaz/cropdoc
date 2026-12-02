@@ -1,4 +1,6 @@
 import type { ScanErrorKind } from '../../core/scanError'
+import { useI18n } from '../../i18n/i18nContext'
+import type { Strings } from '../../i18n/strings'
 import { BigButton } from '../components/BigButton'
 
 interface ErrorScreenProps {
@@ -6,35 +8,25 @@ interface ErrorScreenProps {
   onBack: () => void
 }
 
-const MESSAGES: Record<ScanErrorKind, { title: string; message: string }> = {
-  modelLoad: {
-    title: 'Scanner not ready',
-    message: 'The leaf scanner could not start. Check your internet connection and try again.',
-  },
-  labelMismatch: {
-    title: 'Setup problem',
-    message: 'The model and its list of plant names do not match, so no result can be shown. Please tell the app owner.',
-  },
-  image: {
-    title: 'Photo problem',
-    message: 'We could not read this photo. Please try a different photo.',
-  },
-  unknown: {
-    title: 'Something went wrong',
-    message: 'Something went wrong. Please try again.',
-  },
-}
+/** The title key and the message key for each kind of error. */
+const KEYS = {
+  modelLoad: ['errModelLoadTitle', 'errModelLoadMessage'],
+  labelMismatch: ['errLabelTitle', 'errLabelMessage'],
+  image: ['errImageTitle', 'errImageMessage'],
+  unknown: ['errUnknownTitle', 'errUnknownMessage'],
+} as const satisfies Record<ScanErrorKind, readonly [keyof Strings, keyof Strings]>
 
 /** Clear message and a way back. No diagnosis is ever shown here. */
 export function ErrorScreen({ kind, onBack }: ErrorScreenProps) {
-  const { title, message } = MESSAGES[kind]
+  const { t } = useI18n()
+  const [titleKey, messageKey] = KEYS[kind]
   return (
     <main className="screen">
       <header>
-        <h1>{title}</h1>
-        <p className="lead">{message}</p>
+        <h1>{t[titleKey]}</h1>
+        <p className="lead">{t[messageKey]}</p>
       </header>
-      <BigButton onClick={onBack}>Back</BigButton>
+      <BigButton onClick={onBack}>{t.back}</BigButton>
     </main>
   )
 }
