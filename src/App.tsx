@@ -1,8 +1,13 @@
 import './App.css'
+import './haunted.css'
+import './execution.css'
+import { decide } from './core/confidence'
+import { pickMood } from './core/leafyMood'
 import { useI18n } from './i18n/i18nContext'
 import { LanguageSwitch } from './ui/components/LanguageSwitch'
 import { DiagnosisScreen } from './ui/screens/DiagnosisScreen'
 import { ErrorScreen } from './ui/screens/ErrorScreen'
+import { ExecutionScreen } from './ui/screens/ExecutionScreen'
 import { HistoryScreen } from './ui/screens/HistoryScreen'
 import { HomeScreen } from './ui/screens/HomeScreen'
 import { LoadingScreen } from './ui/screens/LoadingScreen'
@@ -13,10 +18,12 @@ import { useScan } from './ui/useScan'
 function App() {
   const { t } = useI18n()
   const history = useHistory()
-  const { screen, predictorKind, startScan, backToHome, openHistory, openEntry, closeEntry } = useScan({
+  const { screen, predictorKind, previewUrl, startScan, backToHome, openHistory, openEntry, closeEntry } = useScan({
     onDiagnosis: history.add,
   })
   const demoMode = predictorKind === 'mock'
+  // Leafy's mood always comes from the pure pickMood function, so it matches the screen and the result.
+  const mood = pickMood(screen)
 
   return (
     <>
@@ -31,32 +38,57 @@ function App() {
   function renderScreen() {
     switch (screen.name) {
       case 'home':
-        return <HomeScreen demoMode={demoMode} onPhoto={startScan} onOpenHistory={openHistory} />
+        return <HomeScreen demoMode={demoMode} mood={mood} onPhoto={startScan} onOpenHistory={openHistory} />
       case 'loading':
-        return <LoadingScreen />
+        return <LoadingScreen mood={mood} previewUrl={previewUrl} />
       case 'diagnosis':
         return (
           <DiagnosisScreen
             prediction={screen.prediction}
+            mood={mood}
+            confirmWithOfficer={screen.confirmWithOfficer}
+            demoMode={demoMode}
+            action={{ label: t.scanAnother, onClick: backToHome }}
+          />
+        )
+      case 'execution':
+        return (
+          <ExecutionScreen
+            prediction={screen.prediction}
+            mood={mood}
             demoMode={demoMode}
             action={{ label: t.scanAnother, onClick: backToHome }}
           />
         )
       case 'retake':
-        return <RetakeScreen onRetake={backToHome} />
+        return <RetakeScreen mood={mood} onRetake={backToHome} />
       case 'error':
-        return <ErrorScreen kind={screen.kind} onBack={backToHome} />
+        return <ErrorScreen kind={screen.kind} mood={mood} onBack={backToHome} />
       case 'history':
         return <HistoryScreen entries={history.entries} onOpen={openEntry} onClear={history.clear} onBack={backToHome} />
-      case 'saved':
-        return (
+      case 'saved': {
+        // The verdict is a pure function of the saved label and confidence, so a saved scan shows the same screen again.
+        const prediction = { label: screen.entry.label, confidence: screen.entry.confidence }
+        const verdict = decide(prediction)
+        const saved = { at: screen.entry.at, thumb: screen.entry.thumb }
+        const action = { label: t.back, onClick: closeEntry }
+        if (verdict.kind === 'retake') {
+          // Cannot happen: stored entries below 70% are dropped when they are read. If it did, no label is shown.
+          return <RetakeScreen mood="oops" onRetake={backToHome} />
+        }
+        return verdict.kind === 'execution' ? (
+          <ExecutionScreen prediction={prediction} mood={mood} demoMode={false} saved={saved} action={action} />
+        ) : (
           <DiagnosisScreen
-            prediction={{ label: screen.entry.label, confidence: screen.entry.confidence }}
+            prediction={prediction}
+            mood={mood}
+            confirmWithOfficer={verdict.confirmWithOfficer}
             demoMode={false}
-            saved={{ at: screen.entry.at, thumb: screen.entry.thumb }}
-            action={{ label: t.back, onClick: closeEntry }}
+            saved={saved}
+            action={action}
           />
         )
+      }
     }
   }
 }

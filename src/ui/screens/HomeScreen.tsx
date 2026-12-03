@@ -1,11 +1,16 @@
 import { useRef, type ChangeEvent } from 'react'
+import type { Mood } from '../../core/leafyMood'
 import { useI18n } from '../../i18n/i18nContext'
 import { BigButton } from '../components/BigButton'
 import { DemoNote } from '../components/DemoNote'
+import { Leafy } from '../components/Leafy'
+import { Mist } from '../components/Mist'
 
 interface HomeScreenProps {
   /** True when the mock predictor is active. */
   demoMode: boolean
+  /** Leafy's mood, from `pickMood`. */
+  mood: Mood
   onPhoto: (file: File) => void
   onOpenHistory: () => void
 }
@@ -42,8 +47,11 @@ function HistoryIcon() {
  * "Scan a Leaf": one big button for the camera and one for the gallery.
  * The camera button uses a file input with `capture`. The browser or phone handles the camera
  * permission and falls back to the file picker if there is no camera, so the gallery button always works.
+ *
+ * The Haunted Field look here has a job: mist drifts behind the screen (the field is calm and ready),
+ * Leafy floats above the title, and a warm lantern glow sits behind the primary button to show where to tap.
  */
-export function HomeScreen({ demoMode, onPhoto, onOpenHistory }: HomeScreenProps) {
+export function HomeScreen({ demoMode, mood, onPhoto, onOpenHistory }: HomeScreenProps) {
   const { t } = useI18n()
   const cameraInput = useRef<HTMLInputElement>(null)
   const galleryInput = useRef<HTMLInputElement>(null)
@@ -56,7 +64,10 @@ export function HomeScreen({ demoMode, onPhoto, onOpenHistory }: HomeScreenProps
 
   return (
     <main className="screen">
-      <header>
+      <Mist density="light" />
+
+      <header className="home-hero">
+        <Leafy mood={mood} className="leafy--hero leafy--float" />
         <h1>{t.homeTitle}</h1>
         <p className="lead">{t.homeLead}</p>
       </header>
@@ -64,9 +75,11 @@ export function HomeScreen({ demoMode, onPhoto, onOpenHistory }: HomeScreenProps
       {demoMode && <DemoNote />}
 
       <div className="stack">
-        <BigButton icon={<CameraIcon />} onClick={() => cameraInput.current?.click()}>
-          {t.takePhoto}
-        </BigButton>
+        <div className="lantern-glow">
+          <BigButton icon={<CameraIcon />} onClick={() => cameraInput.current?.click()}>
+            {t.takePhoto}
+          </BigButton>
+        </div>
         <BigButton variant="secondary" icon={<GalleryIcon />} onClick={() => galleryInput.current?.click()}>
           {t.uploadGallery}
         </BigButton>

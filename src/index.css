@@ -16,6 +16,29 @@
   --error: #d9534f;
   --text: #24332b;
 
+  /* The Haunted Field (see .kiro/steering/product.md): misty, light, friendly. */
+  --lantern: #f6d58e; /* warm glow: accent for glows, borders and icons. Never a text colour. */
+  --mist-lavender: #e6def8; /* top of the mist gradient */
+  --moon: #f8f4e3; /* pale moon surfaces */
+  --moon-deep: #ebe6d2; /* pale moon shadow */
+  --ghost-text: #4a3f73; /* small ghost lines under the clear labels, about 9:1 on white */
+  --mist-gradient: linear-gradient(180deg, var(--mist-lavender) 0%, #ffffff 55%, var(--bg) 100%);
+
+  /* Doctor Blight and the Execution verdict (see .kiro/steering: product.md, specs.md, motion.md).
+     Red and amber live only on small objects: the wax seal and the two lenses. Never a text colour. */
+  --wax: #9e2a22; /* wax-seal red: the seal background only */
+  --bone: #ede6d6; /* text on the wax seal, about 6:1 */
+  --lens-amber: #e8a33d;
+  --lens-red-hot: #ff6b5e;
+
+  /* Easing for the verdict sequence */
+  --ease-soft: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-in-hard: cubic-bezier(0.6, 0, 0.9, 0.4); /* accelerates into the impact */
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1.25); /* a little overshoot */
+
+  /* 1 in left-to-right, -1 in right-to-left: sideways motion mirrors in Urdu. */
+  --dir: 1;
+
   /* Shape and spacing */
   --radius: 20px;
   --radius-small: 12px;
@@ -36,6 +59,10 @@
   -webkit-text-size-adjust: 100%;
 }
 
+[dir='rtl'] {
+  --dir: -1;
+}
+
 *,
 *::before,
 *::after {
@@ -45,7 +72,8 @@
 body {
   margin: 0;
   min-block-size: 100dvh;
-  background: var(--bg);
+  background: var(--bg); /* fallback */
+  background-image: var(--mist-gradient);
   color: var(--text);
 }
 
@@ -99,12 +127,6 @@ svg {
   transform: scaleX(-1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+/* Motion: the app has no animation by default. Every animation lives inside
+   @media (prefers-reduced-motion: no-preference) in haunted.css, so users who ask for less motion get none.
+   A test (motion.test.ts) fails if an animation or transition appears anywhere else. */

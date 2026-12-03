@@ -1,12 +1,15 @@
 import fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
-import { decide } from './confidence'
+import { CLASS_LABELS, INCURABLE_LABELS, isIncurable } from '../data/classes'
+import { EXECUTION_THRESHOLD, decide } from './confidence'
 import { SCAN_ERROR_KINDS } from './scanError'
 import { INITIAL_SCREEN, nextScreen, type Screen, type ScanEvent } from './screenFlow'
 import type { HistoryEntry } from './types'
 
+/** Any of the 15 real labels (so the incurable ones are common), or an arbitrary string. */
+const label = fc.oneof(fc.constantFrom(...CLASS_LABELS), fc.string())
 const prediction = fc.record({
-  label: fc.string(),
+  label,
   confidence: fc.double({ min: 0, max: 1, noNaN: true }),
 })
 const savedEntry: fc.Arbitrary<HistoryEntry> = fc.record({
@@ -45,15 +48,15 @@ describe('nextScreen', () => {
     expect(loading).toEqual({ name: 'loading' })
     const p = { label: 'Tomato___Late_blight', confidence: 0.9 }
     const done = nextScreen(loading, { type: 'scanDone', decision: decide(p) })
-    expect(done).toEqual({ name: 'diagnosis', prediction: p })
+    expect(done).toEqual({ name: 'diagnosis', prediction: p, confirmWithOfficer: false })
     expect(nextScreen(done, { type: 'backToHome' })).toEqual({ name: 'home' })
   })
 
-  it('only reaches diagnosis, retake and error from loading', () => {
+  it('only reaches diagnosis, execution, retake and error from loading', () => {
     fc.assert(
       fc.property(fc.array(event, { maxLength: 40 }), (events) => {
         for (const { before, after } of run(events)) {
-          if (after.name !== before.name && ['diagnosis', 'retake', 'error'].includes(after.name)) {
+          if (after.name !== before.name && ['diagnosis', 'execution', 'retake', 'error'].includes(after.name)) {
             expect(before.name).toBe('loading')
           }
         }
@@ -61,17 +64,21 @@ describe('nextScreen', () => {
     )
   })
 
-  it('only shows a diagnosis for a prediction with confidence 0.70 or higher', () => {
+  it('only shows a diagnosis for confidence 0.70 or higher, and the execution verdict only for an incurable label at 0.85 or higher', () => {
     fc.assert(
       fc.property(fc.array(event, { maxLength: 40 }), (events) => {
         for (const { after } of run(events)) {
           if (after.name === 'diagnosis') expect(after.prediction.confidence).toBeGreaterThanOrEqual(0.7)
+          if (after.name === 'execution') {
+            expect(isIncurable(after.prediction.label)).toBe(true)
+            expect(after.prediction.confidence).toBeGreaterThanOrEqual(EXECUTION_THRESHOLD)
+          }
         }
       }),
     )
   })
 
-  it('shows retake, with no label and no prediction, for any confidence below 0.70', () => {
+  it('shows retake, with no label and no prediction, for any confidence below 0.70 and any label', () => {
     fc.assert(
       fc.property(prediction, (p) => {
         fc.pre(p.confidence < 0.7)
@@ -80,6 +87,19 @@ describe('nextScreen', () => {
         expect(Object.keys(after)).toEqual(['name'])
       }),
     )
+  })
+
+  it('goes to the execution screen for an incurable label at 0.85 or higher, and to a diagnosis with the "confirm" flag below that', () => {
+    for (const l of INCURABLE_LABELS) {
+      const sure = { label: l, confidence: 0.9 }
+      expect(nextScreen({ name: 'loading' }, { type: 'scanDone', decision: decide(sure) })).toEqual({ name: 'execution', prediction: sure })
+      const unsure = { label: l, confidence: 0.75 }
+      expect(nextScreen({ name: 'loading' }, { type: 'scanDone', decision: decide(unsure) })).toEqual({
+        name: 'diagnosis',
+        prediction: unsure,
+        confirmWithOfficer: true,
+      })
+    }
   })
 
   it('ignores events that do not fit the current screen', () => {
@@ -95,11 +115,15 @@ describe('nextScreen', () => {
     const retake: Screen = { name: 'retake' }
     expect(nextScreen(retake, done)).toBe(retake)
     expect(nextScreen(retake, { type: 'photoChosen' })).toBe(retake)
+    const execution: Screen = { name: 'execution', prediction: { label: INCURABLE_LABELS[0], confidence: 0.9 } }
+    expect(nextScreen(execution, done)).toBe(execution)
+    expect(nextScreen(execution, { type: 'photoChosen' })).toBe(execution)
   })
 
-  it('always returns to home from diagnosis, retake and error', () => {
+  it('always returns to home from diagnosis, execution, retake and error', () => {
     const screens: Screen[] = [
-      { name: 'diagnosis', prediction: { label: 'x', confidence: 0.8 } },
+      { name: 'diagnosis', prediction: { label: 'x', confidence: 0.8 }, confirmWithOfficer: false },
+      { name: 'execution', prediction: { label: INCURABLE_LABELS[1], confidence: 0.9 } },
       { name: 'retake' },
       { name: 'error', kind: 'modelLoad' },
     ]
@@ -123,7 +147,8 @@ describe('nextScreen', () => {
       { name: 'loading' },
       { name: 'retake' },
       { name: 'error', kind: 'unknown' },
-      { name: 'diagnosis', prediction: { label: 'x', confidence: 0.9 } },
+      { name: 'diagnosis', prediction: { label: 'x', confidence: 0.9 }, confirmWithOfficer: false },
+      { name: 'execution', prediction: { label: INCURABLE_LABELS[0], confidence: 0.9 } },
     ]
     for (const s of others) {
       expect(nextScreen(s, { type: 'openHistory' })).toBe(s)

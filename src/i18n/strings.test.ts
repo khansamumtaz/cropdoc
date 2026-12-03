@@ -1,9 +1,11 @@
 import fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 import { LANGS } from '../core/lang'
+import { MOODS } from '../core/leafyMood'
 import { parseLabel } from '../core/labels'
 import { CLASS_LABELS } from '../data/classes'
 import { displayNames, LABEL_NAMES } from './labelNames'
+import { LEAFY_TITLE_KEYS } from './leafyTitles'
 import { STRINGS } from './strings'
 
 const ARABIC_SCRIPT = /[\u0600-\u06FF]/
@@ -42,6 +44,115 @@ describe('UI strings', () => {
       for (const lang of LANGS) {
         expect((STRINGS[lang] as Record<string, string>)[key], `${lang}.${key}`).not.toMatch(/todo|fixme|lorem/i)
       }
+    }
+  })
+})
+
+/** The wording added for the Haunted Field theme. Every key must exist in both languages. */
+const HAUNTED_KEYS = [
+  'ghostCurseFound',
+  'ghostNoCurse',
+  'ghostLiftCurse',
+  'ghostMistThick',
+  'ghostPastHauntings',
+  'leafyHappy',
+  'leafyThinking',
+  'leafyCelebrating',
+  'leafyConcerned',
+  'leafyOops',
+  'loadingPreviewAlt',
+] as const
+
+describe('Haunted Field wording', () => {
+  it('has every new key in both languages with real text', () => {
+    for (const key of HAUNTED_KEYS) {
+      for (const lang of LANGS) {
+        const value = (STRINGS[lang] as Record<string, string | undefined>)[key]
+        expect(value, `${lang}.${key}`).toBeTypeOf('string')
+        expect(value!.trim(), `${lang}.${key}`).not.toBe('')
+      }
+      expect(STRINGS.ur[key], key).toMatch(ARABIC_SCRIPT)
+      expect(STRINGS.ur[key], key).not.toBe(STRINGS.en[key])
+    }
+  })
+
+  it('has English ghost lines exactly as designed', () => {
+    expect(STRINGS.en.ghostCurseFound).toBe('Curse detected')
+    expect(STRINGS.en.ghostNoCurse).toBe('No curse found')
+    expect(STRINGS.en.ghostLiftCurse).toBe('How to lift the curse')
+    expect(STRINGS.en.ghostMistThick).toBe('The mist is too thick')
+    expect(STRINGS.en.ghostPastHauntings).toBe('Past hauntings')
+  })
+
+  it('keeps the Urdu ghost lines friendly (no harsh word for "curse")', () => {
+    for (const key of HAUNTED_KEYS) expect(STRINGS.ur[key], key).not.toContain('لعنت')
+  })
+
+  it('has an accessible title for each of Leafy\'s five moods, in both languages', () => {
+    expect(Object.keys(LEAFY_TITLE_KEYS).sort()).toEqual([...MOODS].sort())
+    for (const mood of MOODS) {
+      for (const lang of LANGS) {
+        const title = STRINGS[lang][LEAFY_TITLE_KEYS[mood]]
+        expect(title.trim(), `${lang}.${mood}`).not.toBe('')
+        expect(title, `${lang}.${mood}`).toContain(lang === 'en' ? 'Leafy' : 'لیفی')
+      }
+    }
+    expect(new Set(MOODS.map((m) => STRINGS.en[LEAFY_TITLE_KEYS[m]])).size).toBe(MOODS.length)
+    expect(new Set(MOODS.map((m) => STRINGS.ur[LEAFY_TITLE_KEYS[m]])).size).toBe(MOODS.length)
+  })
+})
+
+/** The wording added for the Execution verdict (incurable diseases). Every key must exist in both languages. */
+const EXECUTION_KEYS = [
+  'executionTitle',
+  'executionGhost',
+  'executionSealText',
+  'quarantineTitle',
+  'quarantineUproot',
+  'quarantineBag',
+  'quarantineWash',
+  'quarantineCheck',
+  'confirmBeforeRemoving',
+] as const
+
+describe('Execution verdict wording', () => {
+  it('has every new key in both languages, in the shared key set', () => {
+    for (const key of EXECUTION_KEYS) {
+      expect(keys, key).toContain(key)
+      expect(Object.keys(STRINGS.ur), key).toContain(key)
+      for (const lang of LANGS) {
+        const value = STRINGS[lang][key]
+        expect(value.trim(), `${lang}.${key}`).not.toBe('')
+      }
+      expect(STRINGS.ur[key], key).toMatch(ARABIC_SCRIPT)
+      expect(STRINGS.en[key], key).not.toMatch(ARABIC_SCRIPT)
+      expect(STRINGS.ur[key], key).not.toBe(STRINGS.en[key])
+    }
+  })
+
+  it('has the English wording exactly as designed', () => {
+    expect(STRINGS.en.executionTitle).toBe('Incurable: remove the plant')
+    expect(STRINGS.en.executionGhost).toBe("The doctor's sentence: execution")
+    expect(STRINGS.en.executionSealText).toBe('INCURABLE')
+    expect(STRINGS.en.quarantineTitle).toBe('Quarantine Orders')
+  })
+
+  it('has the four quarantine orders: uproot, bag and destroy, wash hands and tools, check nearby plants', () => {
+    expect(STRINGS.en.quarantineUproot.toLowerCase()).toContain('uproot')
+    expect(STRINGS.en.quarantineBag.toLowerCase()).toMatch(/bag.*destroy/)
+    expect(STRINGS.en.quarantineWash.toLowerCase()).toMatch(/wash.*hands.*tools/)
+    expect(STRINGS.en.quarantineCheck.toLowerCase()).toMatch(/check.*nearby/)
+  })
+
+  it('asks the user to confirm with an agriculture officer before removing the plant, in both languages', () => {
+    expect(STRINGS.en.confirmBeforeRemoving.toLowerCase()).toMatch(/confirm.*agriculture officer.*before.*remove/)
+    expect(STRINGS.ur.confirmBeforeRemoving).toContain('زرعی افسر')
+  })
+
+  it('keeps the advice general: no chemical names and no doses', () => {
+    const dose = /[0-9\u0660-\u0669\u06F0-\u06F9]\s*(ml|mg|g|kg|l|ppm|%)/i
+    for (const key of EXECUTION_KEYS) {
+      for (const lang of LANGS) expect(STRINGS[lang][key], `${lang}.${key}`).not.toMatch(dose)
     }
   })
 })

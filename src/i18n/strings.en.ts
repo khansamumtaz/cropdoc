@@ -55,6 +55,32 @@ export const en = {
   errUnknownTitle: 'Something went wrong',
   errUnknownMessage: 'Something went wrong. Please try again.',
 
+  // The Haunted Field: small ghost lines under the clear labels
+  ghostCurseFound: 'Curse detected',
+  ghostNoCurse: 'No curse found',
+  ghostLiftCurse: 'How to lift the curse',
+  ghostMistThick: 'The mist is too thick',
+  ghostPastHauntings: 'Past hauntings',
+
+  // Execution verdict: an incurable disease (Doctor Blight)
+  executionTitle: 'Incurable: remove the plant',
+  executionGhost: "The doctor's sentence: execution",
+  executionSealText: 'INCURABLE',
+  quarantineTitle: 'Quarantine Orders',
+  quarantineUproot: 'Uproot the whole plant, roots included.',
+  quarantineBag: 'Put it in a bag, tie it shut and destroy it far from the field. Do not compost it.',
+  quarantineWash: 'Wash your hands and your tools with soap and water.',
+  quarantineCheck: 'Check the plants nearby for the same signs.',
+  confirmBeforeRemoving: 'This disease can be incurable. Please confirm with a local agriculture officer before you remove the plant.',
+
+  // Leafy, the ghost mascot: accessible text for each mood
+  leafyHappy: 'Leafy, a friendly ghost with a leaf on her head, smiling',
+  leafyThinking: 'Leafy the ghost holding a lantern and thinking',
+  leafyCelebrating: 'Leafy the ghost cheering with her arms up',
+  leafyConcerned: 'Leafy the ghost looking a little worried',
+  leafyOops: 'Leafy the ghost saying oops',
+  loadingPreviewAlt: 'Your photo, being checked',
+
   // Scan history
   historyTitle: 'Scan History',
   historyLead: 'Your last 20 scans, newest first.',

@@ -14,9 +14,15 @@ export interface Predictor {
   predict(pixels: Float32Array): Promise<Prediction>
 }
 
-/** A retake result carries no label, so the UI cannot show a diagnosis for it. */
+/**
+ * What to show for one prediction (see `decide`).
+ * A retake result carries no label, so the UI cannot show a diagnosis for it.
+ * `confirmWithOfficer` is true for an incurable label that is not sure enough for the Execution verdict:
+ * the Diagnosis then tells the user to confirm with an agriculture officer before removing the plant.
+ */
 export type Decision =
-  | { kind: 'diagnosis'; prediction: Prediction }
+  | { kind: 'diagnosis'; prediction: Prediction; confirmWithOfficer: boolean }
+  | { kind: 'execution'; prediction: Prediction }
   | { kind: 'retake'; confidence: number }
 
 export interface ParsedLabel {

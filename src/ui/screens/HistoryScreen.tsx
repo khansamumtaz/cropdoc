@@ -30,6 +30,7 @@ export function HistoryScreen({ entries, onOpen, onClear, onBack }: HistoryScree
     <main className="screen">
       <header>
         <h1>{t.historyTitle}</h1>
+        <p className="ghost-line">{t.ghostPastHauntings}</p>
         <p className="lead">{t.historyLead}</p>
       </header>
 
@@ -48,7 +49,8 @@ export function HistoryScreen({ entries, onOpen, onClear, onBack }: HistoryScree
                       {crop}: {disease}
                     </span>
                     <span className="history-item__meta">
-                      {date(entry.at)} · {formatPercent(entry.confidence)}
+                      <span>{date(entry.at)}</span>
+                      <span>{formatPercent(entry.confidence)}</span>
                     </span>
                   </span>
                   <Chevron />

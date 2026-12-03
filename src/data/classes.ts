@@ -22,3 +22,17 @@ export const CLASS_LABELS = [
 ] as const
 
 export type ClassLabel = (typeof CLASS_LABELS)[number]
+
+/**
+ * Diseases that cannot be cured. The farmer is told to remove the plant (the Execution verdict).
+ * A fixed list: nothing else decides it. Both are viruses, and `satisfies` makes a typo here a compile error.
+ */
+export const INCURABLE_LABELS = [
+  'Tomato___Tomato_mosaic_virus',
+  'Tomato___Tomato_Yellow_Leaf_Curl_Virus',
+] as const satisfies readonly ClassLabel[]
+
+/** True only for a label in INCURABLE_LABELS (exact match). Any other string, including unknown ones, is false. Never throws. */
+export function isIncurable(label: string): boolean {
+  return (INCURABLE_LABELS as readonly string[]).includes(label)
+}

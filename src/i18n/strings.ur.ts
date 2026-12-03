@@ -56,6 +56,32 @@ export const ur: Strings = {
   errUnknownTitle: 'کچھ غلط ہو گیا',
   errUnknownMessage: 'کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔',
 
+  // The Haunted Field: small ghost lines under the clear labels
+  ghostCurseFound: 'آسیب کا پتا چلا',
+  ghostNoCurse: 'کوئی آسیب نہیں ملا',
+  ghostLiftCurse: 'آسیب اتارنے کا طریقہ',
+  ghostMistThick: 'دھند بہت گہری ہے',
+  ghostPastHauntings: 'پرانے آسیب',
+
+  // Execution verdict: an incurable disease (Doctor Blight)
+  executionTitle: 'ناقابل علاج: پودا ہٹا دیں',
+  executionGhost: 'ڈاکٹر کا فیصلہ: خاتمہ',
+  executionSealText: 'ناقابل علاج',
+  quarantineTitle: 'قرنطینہ کی ہدایات',
+  quarantineUproot: 'پورا پودا جڑوں سمیت اکھاڑ دیں۔',
+  quarantineBag: 'اسے تھیلے میں ڈال کر منہ باندھ دیں اور کھیت سے دور تلف کر دیں۔ اس کی کھاد نہ بنائیں۔',
+  quarantineWash: 'اپنے ہاتھ اور اوزار صابن اور پانی سے دھوئیں۔',
+  quarantineCheck: 'آس پاس کے پودوں میں اسی طرح کی علامات دیکھیں۔',
+  confirmBeforeRemoving: 'یہ بیماری ناقابل علاج ہو سکتی ہے۔ پودا ہٹانے سے پہلے اپنے مقامی زرعی افسر سے تصدیق کر لیں۔',
+
+  // Leafy, the ghost mascot: accessible text for each mood
+  leafyHappy: 'لیفی، سر پر پتے والا دوستانہ بھوت، مسکراتے ہوئے',
+  leafyThinking: 'لیفی بھوت، لالٹین اٹھائے سوچ رہی ہے',
+  leafyCelebrating: 'لیفی بھوت، بازو اٹھا کر خوشی منا رہی ہے',
+  leafyConcerned: 'لیفی بھوت، تھوڑی پریشان نظر آ رہی ہے',
+  leafyOops: 'لیفی بھوت، اوہو کہہ رہی ہے',
+  loadingPreviewAlt: 'آپ کی تصویر، جس کی جانچ ہو رہی ہے',
+
   // Scan history
   historyTitle: 'اسکین کی تاریخ',
   historyLead: 'آپ کے آخری 20 اسکین، نئے سب سے اوپر۔',

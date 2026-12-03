@@ -1,6 +1,10 @@
 /* Layout and shared components. Logical properties only (no left/right), so Urdu RTL mirrors for free. */
 
 .screen {
+  /* A stacking context of its own, so the mist (z-index -1) sits behind the content but above the page. */
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: var(--gap);
@@ -163,6 +167,8 @@
 
 /* Top bar with the language switch. It is outside the screens, so it shows on every screen. */
 .app-bar {
+  position: relative;
+  z-index: 2; /* above the mist, so the language switch is never washed out */
   display: flex;
   justify-content: flex-end;
   max-inline-size: 32rem;
@@ -179,7 +185,7 @@
 }
 
 .language-switch button {
-  min-block-size: 48px;
+  min-block-size: max(56px, 3.5rem);
   min-inline-size: 5rem;
   padding: 0.25rem 1.1rem;
   border: 0;
@@ -230,21 +236,6 @@
   line-height: 1.35;
 }
 
-.spinner {
-  inline-size: 3.5rem;
-  block-size: 3.5rem;
-  border: 0.4rem solid var(--sage);
-  border-block-start-color: var(--green-button);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .tips {
   display: flex;
   flex-direction: column;
@@ -270,9 +261,10 @@
 
 .facts > div {
   display: flex;
+  flex-wrap: wrap; /* a long disease name drops to its own line instead of breaking in the middle */
   justify-content: space-between;
   align-items: baseline;
-  gap: 1rem;
+  gap: 0.25rem 1rem;
 }
 
 .facts dt {
@@ -280,6 +272,7 @@
 }
 
 .facts dd {
+  flex: 1 1 8rem;
   margin: 0;
   font-weight: 700;
   text-align: end;
@@ -352,6 +345,9 @@
 }
 
 .history-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.7rem;
   font-size: 0.9rem;
 }
 

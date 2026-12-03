@@ -1,0 +1,234 @@
+/*
+  The Execution verdict: Doctor Blight and the wax seal (see .kiro/steering/product.md and motion.md).
+  Shown for an incurable disease at 85% confidence or more.
+
+  Rules for this file:
+  - The default look is the FINISHED look: red lenses, the seal in place, the word INCURABLE visible.
+    Users who prefer reduced motion get exactly this, with no movement.
+  - All animation lives in the one @media (prefers-reduced-motion: no-preference) block at the end.
+    It plays once (no looping), takes about 1.5 seconds, and animates only opacity and transform.
+    The lens colour change is a cross-fade of two stacked glow layers (never an animated fill).
+    motion.test.ts checks all of this.
+  - The meaning is also in words: the heading, the second line, and the text and icon on the seal.
+  - Red and amber are used only on the lenses and the seal, and never as a text colour.
+*/
+
+.verdict {
+  background: var(--moon);
+  border: 2px solid var(--moon-deep);
+}
+
+.verdict__stage {
+  display: flex;
+  flex-wrap: wrap; /* on a very narrow phone the seal goes under the doctor instead of overflowing the card */
+  align-items: center;
+  justify-content: space-around;
+  gap: 1rem;
+  padding-block-end: 0.5rem;
+}
+
+/* Doctor Blight */
+.doctor {
+  flex: none;
+  inline-size: 7rem;
+  block-size: auto;
+  overflow: visible;
+}
+
+.doctor * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.doctor .hat {
+  transform-origin: 50% 100%;
+}
+
+.doctor .glow {
+  opacity: 0;
+}
+
+.doctor .glow-amber {
+  fill: var(--lens-amber);
+}
+
+.doctor .glow-red {
+  fill: var(--lens-red-hot);
+}
+
+/* sentencing: red lenses, hat tilted down, still. */
+.doctor[data-mood='sentencing'] .glow-red {
+  opacity: 1;
+}
+
+.doctor[data-mood='sentencing'] .hat {
+  transform: rotate(5deg);
+}
+
+/* The wax seal. Bone text on wax red is about 6:1 (palette.test.ts checks 4.5:1 or more). */
+.seal-slot {
+  flex: none;
+}
+
+.seal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  inline-size: 8.5rem;
+  aspect-ratio: 1;
+  padding: 1rem;
+  border-radius: 50%;
+  background: var(--wax);
+  color: var(--bone);
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 0.3rem rgb(0 0 0 / 0.14),
+    inset 0 0 1.1rem rgb(0 0 0 / 0.3),
+    0 0.3rem 0.7rem rgb(36 51 43 / 0.3);
+}
+
+.seal::after {
+  content: '';
+  position: absolute;
+  inset: 0.55rem;
+  border: 2px dashed rgb(237 230 214 / 0.55);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.seal__icon {
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+}
+
+.seal__text {
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+}
+
+/* Urdu sets the root font to 125% (22.5px instead of 18px), so the same rem sizes would be 25% bigger and the
+   doctor and seal would no longer fit side by side. These sizes keep them the same in pixels in both languages:
+   doctor 7rem x 18px = 5.6rem x 22.5px = 126px, seal 8.5rem x 18px = 6.8rem x 22.5px = 153px. */
+:lang(ur) .doctor {
+  inline-size: 5.6rem;
+}
+
+:lang(ur) .seal {
+  inline-size: 6.8rem;
+}
+
+/* Letter-spacing breaks the joining of Urdu letters, so Urdu has none. */
+:lang(ur) .seal__text {
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+/* "Confirm with an officer" line for an incurable disease that is not sure enough for the verdict. */
+.confirm-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  background: var(--amber-soft);
+  border: 2px solid var(--amber);
+  border-radius: var(--radius-small);
+  font-weight: 600;
+}
+
+.confirm-note__icon {
+  flex: none;
+  margin-block-start: 0.15rem;
+}
+
+/* Motion: about 1.5 s, plays once, only for users who have not asked for less motion. A saved scan opened from
+   the history (.verdict--still) does not replay it.
+     0.30 to 0.80 s  the lenses cross-fade from amber to red
+     0.90 to 1.15 s  the seal drops and lands
+     1.15 to 1.45 s  impact: the seal shakes once and the word INCURABLE slams in */
+@media (prefers-reduced-motion: no-preference) {
+  .verdict:not(.verdict--still) .glow-amber {
+    animation: lens-amber-out 0.5s var(--ease-soft) 0.3s both;
+  }
+
+  .verdict:not(.verdict--still) .glow-red {
+    animation: lens-red-in 0.5s var(--ease-soft) 0.3s both;
+  }
+
+  .verdict:not(.verdict--still) .seal {
+    animation: seal-drop 0.25s var(--ease-in-hard) 0.9s both;
+  }
+
+  .verdict:not(.verdict--still) .seal-slot {
+    animation: seal-shake 0.3s linear 1.15s both;
+  }
+
+  .verdict:not(.verdict--still) .seal__text {
+    animation: seal-word 0.25s var(--ease-snap) 1.15s both;
+  }
+
+  @keyframes lens-amber-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes lens-red-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes seal-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-140px) scale(1.15);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* One shake, sideways, mirrored in right-to-left. */
+  @keyframes seal-shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20% {
+      transform: translateX(calc(var(--dir) * -6px));
+    }
+    40% {
+      transform: translateX(calc(var(--dir) * 5px));
+    }
+    60% {
+      transform: translateX(calc(var(--dir) * -3px));
+    }
+    80% {
+      transform: translateX(calc(var(--dir) * 2px));
+    }
+  }
+
+  @keyframes seal-word {
+    from {
+      opacity: 0;
+      transform: scale(1.4);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}

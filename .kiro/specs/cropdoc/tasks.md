@@ -161,18 +161,27 @@ Tier 3 (tasks 25 to 29) is cuttable. Tiers 1 and 2 must work without it.
 
 ## Tier 3: Leafy and offline (Requirements 8 and 9). Cuttable.
 
-- [ ] 25. Leafy default mascot
-  - [ ] 25.1 Write the `Leafy` inline SVG (ghost with a leaf, palette colours, round eyes, soft smile, never scary) with a `<title>` from i18n.
-  - [ ] 25.2 Show the single default (`happy`) Leafy on Home, Loading, Diagnosis and Retake. This is the fallback if the mood work is cut.
-  - [ ] 25.3 Put Leafy's line as a small second line under the clear label, in both languages.
+- [x] 25. Leafy default mascot
+  - [x] 25.1 Write the `Leafy` inline SVG (ghost with a leaf, palette colours, round eyes, soft smile, never scary) with a `<title>` from i18n.
+  - [x] 25.2 Show the single default (`happy`) Leafy on Home, Loading, Diagnosis and Retake. This is the fallback if the mood work is cut.
+  - [x] 25.3 Put Leafy's line as a small second line under the clear label, in both languages.
   - _Requirements: 8.1, 8.3 to 8.5_
 
-- [ ] 26. Leafy moods with property test (cuttable)
-  - [ ] 26.1 Write `src/core/leafyMood.ts`: `pickMood(screen, decision?)` returns `happy` (Home), `thinking` (Loading), `celebrating` (healthy diagnosis), `concerned` (disease diagnosis), `oops` (Retake and Error).
-  - [ ] 26.2 Write `src/core/leafyMood.test.ts`: `pickMood` is total and deterministic for all screen and decision inputs, and a disease result is never `celebrating`.
-  - [ ] 26.3 Add the mood variants (eyes, mouth, leaf angle) to the SVG and use `pickMood` in the screens.
+- [x] 26. Leafy moods with property test (cuttable)
+  - [x] 26.1 Write `src/core/leafyMood.ts`: `pickMood(screen, decision?)` returns `happy` (Home), `thinking` (Loading), `celebrating` (healthy diagnosis), `concerned` (disease diagnosis), `oops` (Retake and Error).
+  - [x] 26.2 Write `src/core/leafyMood.test.ts`: `pickMood` is total and deterministic for all screen and decision inputs, and a disease result is never `celebrating`.
+  - [x] 26.3 Add the mood variants (eyes, mouth, leaf angle) to the SVG and use `pickMood` in the screens.
   - _Requirements: 8.2, 8.6, 11.1.2.2_
 
+- [x] 26b. Execution verdict for incurable diseases (Doctor Blight; rules in `.kiro/steering/product.md`)
+  - [x] 26b.1 `INCURABLE_LABELS` (fixed list of the two virus labels) and `isIncurable(label)` in `src/data/classes.ts`, with tests.
+  - [x] 26b.2 `EXECUTION_THRESHOLD = 0.85` and an extended `decide()`: retake below 0.70 (no label), execution for an incurable label at 0.85 or higher, a normal diagnosis with `confirmWithOfficer` for an incurable label from 0.70 to 0.85. Property tests over all 15 labels and every confidence, including both boundaries and NaN.
+  - [x] 26b.3 Screen flow and mood: new `execution` screen reachable only from Loading, `pickMood` is `concerned` for it, the history saves it, and a saved scan re-derives its verdict with `decide()`.
+  - [x] 26b.4 English and Urdu wording in both i18n tables (title, doctor's sentence, seal word, four Quarantine Orders, confirm line), covered by the parity test.
+  - [x] 26b.5 `DoctorBlight` (inline SVG, stacked amber and red lens layers), `WaxSeal` (icon and text), `ExecutionScreen` (Quarantine Orders first, officer line last) and the confirm line on `DiagnosisScreen`.
+  - [x] 26b.6 `execution.css`: finished look by default; about 1.5 s CSS-only sequence that plays once, only under `prefers-reduced-motion: no-preference`. Tests: keyframes animate only opacity and transform, timing, no replay for saved scans, bone-on-wax contrast of at least 4.5:1.
+  - [ ] 26b.7 Manual check on a real phone with a real virus-leaf photo (the model must give 85% or more), in English and Urdu, with reduced motion on and off.
+  - _Steering: Doctor Blight and the Execution verdict_
 - [ ] 27. PWA manifest and install (cuttable)
   - [ ] 27.1 Add `public/manifest.webmanifest` (name, icons 192 and 512, `theme_color #3E8E5A`, `background_color #F4F7F5`, `display: standalone`, `start_url` and `scope` relative so they work under any `BASE_URL`) and link it in `index.html` with a relative href.
   - _Requirements: 9.1_

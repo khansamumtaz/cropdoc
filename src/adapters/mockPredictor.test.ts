@@ -2,7 +2,7 @@ import fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 import { decide } from '../core/confidence'
 import { parseLabel } from '../core/labels'
-import { CLASS_LABELS } from '../data/classes'
+import { CLASS_LABELS, isIncurable } from '../data/classes'
 import { MockPredictor, parseMockScenario, type MockScenario } from './mockPredictor'
 
 const pixels = fc
@@ -48,7 +48,8 @@ describe('MockPredictor', () => {
 
         p.setScenario('disease')
         const disease = await p.predict(px)
-        expect(decide(disease).kind).toBe('diagnosis')
+        // A high-confidence disease is a diagnosis, or the Execution verdict when the mock picks a virus label.
+        expect(decide(disease).kind).toBe(isIncurable(disease.label) ? 'execution' : 'diagnosis')
         expect(parseLabel(disease.label)!.isHealthy).toBe(false)
 
         p.setScenario('healthy')
@@ -84,6 +85,7 @@ describe('MockPredictor', () => {
       const r = await p.predict(px)
       const d = decide(r)
       kinds.add(d.kind === 'retake' ? 'low' : parseLabel(r.label)!.isHealthy ? 'healthy' : 'disease')
+      if (d.kind === 'execution') expect(isIncurable(r.label)).toBe(true)
     }
     expect([...kinds].sort()).toEqual(['disease', 'healthy', 'low'])
   })
